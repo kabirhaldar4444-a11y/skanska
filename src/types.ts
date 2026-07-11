@@ -1,0 +1,82 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+export interface GreenMetrics {
+  leedRating?: string;
+  carbonReduction?: string;
+  renewableEnergy?: string;
+  waterSaved?: string;
+  timberVolume?: string;
+}
+
+export interface Project {
+  id: string;
+  title: string;
+  category: 'Commercial' | 'Aviation' | 'Infrastructure' | 'Healthcare' | 'Education';
+  description: string;
+  longDescription: string;
+  location: string;
+  status: 'Completed' | 'Under Construction' | 'Planning';
+  completionYear: number;
+  image: string;
+  greenMetrics: GreenMetrics;
+  featured: boolean;
+}
+
+export interface SustainabilityPillar {
+  id: string;
+  title: string;
+  icon: string;
+  metric: string;
+  metricLabel: string;
+  description: string;
+  details: string[];
+}
+
+export interface Job {
+  id: string;
+  title: string;
+  department: string;
+  location: string;
+  type: 'Full-time' | 'Contract' | 'Internship';
+  description: string;
+  requirements: string[];
+  benefits: string[];
+}
+
+export interface Article {
+  id: string;
+  title: string;
+  category: string;
+  date: string;
+  readTime: string;
+  excerpt: string;
+  content: string;
+  image: string;
+  author: {
+    name: string;
+    role: string;
+  };
+}
+
+export interface TeamMember {
+  id: string;
+  name: string;
+  role: string;
+  bio: string;
+  image: string;
+}
+
+export interface Office {
+  id: string;
+  city: string;
+  address: string;
+  phone: string;
+  email: string;
+  coordinates: {
+    lat: number;
+    lng: number;
+  };
+}

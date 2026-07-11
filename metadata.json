@@ -1,0 +1,6 @@
+{
+  "name": "Skanska",
+  "description": "A premier sustainable developer and general contractor pioneering carbon-neutral skylines, mass timber structures, and zero-injury workplace culture.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
