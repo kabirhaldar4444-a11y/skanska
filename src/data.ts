@@ -7,481 +7,316 @@ import { Project, SustainabilityPillar, Job, Article, TeamMember, Office } from 
 
 import greenEngineer from './assets/images/green_engineer_1783406218990.jpg';
 
-import hanedaAirport from './assets/images/haneda_airport.png';
 import fukutokuToyosu from './assets/images/fukutoku_toyosu.png';
 import azabudaiHills from './assets/images/azabudai_hills.png';
-import shibuyaSakura from './assets/images/shibuya_sakura.png';
 import takanawaGateway from './assets/images/takanawa_gateway.png';
-import hokkaidoHvdc from './assets/images/hokkaido_hvdc.png';
-import osakaResort from './assets/images/osaka_resort.png';
-import tokyoFlood from './assets/images/tokyo_flood.png';
 import hokkaidoWind from './assets/images/hokkaido_wind.png';
 import maglevTrain from './assets/images/maglev_train.png';
-
-import tokyoMetroExpansion from './assets/images/tokyo_metro_expansion.png';
-import osakaMetroExtension from './assets/images/osaka_metro_extension.png';
-import yokohamaMetroExpansion from './assets/images/yokohama_metro_expansion.png';
-import nagoyaMetroGreen from './assets/images/nagoya_metro_green.png';
-import fukuokaMetroExpansion from './assets/images/fukuoka_metro_expansion.png';
-import sapporoMetroMobility from './assets/images/sapporo_metro_mobility.png';
-import kyotoMetroDevelopment from './assets/images/kyoto_metro_development.png';
-import kobeMetroExtension from './assets/images/kobe_metro_extension.png';
-import sendaiMetroExpansion from './assets/images/sendai_metro_expansion.png';
-import hiroshimaMetroTransit from './assets/images/hiroshima_metro_transit.png';
-import chibaMetroCorridor from './assets/images/chiba_metro_corridor.png';
-import kawasakiMetroTransit from './assets/images/kawasaki_metro_transit.png';
-import greaterTokyoOrbital from './assets/images/greater_tokyo_orbital.png';
-import osakaSmartMetro from './assets/images/osaka_smart_metro.png';
-import nagoyaUndergroundRail from './assets/images/nagoya_underground_rail.png';
+import mumbaiMetro from './assets/images/mumbai_metro.png';
+import kochiMetro from './assets/images/kochi_metro.png';
 
 export const PROJECTS: Project[] = [
   {
-    id: 'haneda-airport-expansion',
-    title: 'Haneda Airport Terminal 2 International Expansion',
-    category: 'Aviation',
-    description: 'A major airport infrastructure expansion project completed to increase international passenger capacity at Tokyo\'s Haneda Airport.',
-    longDescription: 'A major airport infrastructure expansion project completed to increase international passenger capacity at Tokyo\'s Haneda Airport. The project included a new international terminal section, additional boarding gates, passenger facilities, baggage handling systems, and supporting airside infrastructure. It significantly enhanced Japan\'s global aviation connectivity and operational efficiency.',
-    location: 'Tokyo, Japan',
-    status: 'Completed',
-    completionYear: 2023,
-    image: hanedaAirport,
+    id: 'mumbai-metro-line-3',
+    title: 'Mumbai Metro Line 3 (Alstom)',
+    category: 'Infrastructure',
+    description: 'Collaborative rolling stock, signalling, and communication systems package implemented by France\'s Alstom for Mumbai Metro Line 3.',
+    longDescription: 'A key transit infrastructure package in India, implemented in collaboration with France\'s Alstom. The scope of work includes the delivery of state-of-the-art rolling stock, advanced signalling systems, and integrated communication networks for the underground Mumbai Metro Line 3 corridor. The project significantly enhances public transit capacity and reduces carbon emissions in Mumbai.',
+    location: 'Mumbai, India',
+    status: 'Under Construction',
+    completionYear: 2026,
+    image: mumbaiMetro,
     greenMetrics: {
-      leedRating: 'Platinum (Certified)',
-      carbonReduction: '28% energy reduction in baggage handling systems',
-      renewableEnergy: '20% of terminal energy supplied by solar arrays',
-      waterSaved: '35% indoor water reduction'
-    },
-    featured: false
-  },
-  {
-    id: 'fukutoku-toyosu-redevelopment',
-    title: 'Fukutoku–Toyosu District Redevelopment',
-    category: 'Commercial',
-    description: 'A large mixed-use urban redevelopment project transforming the Yaesu–Nihonbashi area into a modern business and commercial hub.',
-    longDescription: 'A large mixed-use urban redevelopment project transforming the Yaesu–Nihonbashi area into a modern business and commercial hub. The development includes premium office towers, retail complexes, hotels, public plazas, underground pedestrian networks, and transport integration. The project strengthens Tokyo\'s position as a global financial and business center.',
-    location: 'Tokyo, Japan',
-    status: 'Completed',
-    completionYear: 2024,
-    image: fukutokuToyosu,
-    greenMetrics: {
-      leedRating: 'Platinum (Certified)',
-      carbonReduction: '40% embodied carbon savings in tower structure',
-      renewableEnergy: '100% clean power purchase agreement (PPA)',
-      waterSaved: '30% rainwater harvesting capacity'
-    },
-    featured: false
-  },
-  {
-    id: 'azabudai-hills-development',
-    title: 'Azabudai Hills Development',
-    category: 'Commercial',
-    description: 'One of Japan\'s largest urban redevelopment projects featuring high-rise commercial towers, residential buildings, hotels, healthcare facilities, and extensive green spaces.',
-    longDescription: 'One of Japan\'s largest urban redevelopment projects featuring high-rise commercial towers, residential buildings, hotels, healthcare facilities, educational institutions, and extensive public green spaces. The project incorporates advanced seismic engineering and sustainable construction practices, creating a modern mixed-use urban district.',
-    location: 'Tokyo, Japan',
-    status: 'Completed',
-    completionYear: 2023,
-    image: azabudaiHills,
-    greenMetrics: {
-      leedRating: 'Platinum (Certified)',
-      carbonReduction: '45% CO2 savings through biophilic design and microclimates',
-      renewableEnergy: '150 kW peak roof-top solar microgrid',
-      waterSaved: '100% storm runoff recycled'
+      leedRating: 'Targeting Platinum',
+      carbonReduction: 'Reduces daily urban vehicle emissions by 30%',
+      renewableEnergy: 'Regenerative braking feeds power back to grid',
+      waterSaved: 'N/A'
     },
     featured: true
   },
   {
-    id: 'shibuya-sakura-stage',
-    title: 'Shibuya Sakura Stage Redevelopment',
-    category: 'Commercial',
-    description: 'A major urban regeneration project completed as part of the Shibuya redevelopment program.',
-    longDescription: 'A major urban regeneration project completed as part of the Shibuya redevelopment program. The project includes office towers, retail facilities, hospitality spaces, public plazas, pedestrian connections, and integrated transport infrastructure. It supports economic growth while improving accessibility and public amenities in central Tokyo.',
-    location: 'Tokyo, Japan',
+    id: 'kochi-metro',
+    title: 'Kochi Metro Signalling & Rolling Stock',
+    category: 'Infrastructure',
+    description: 'Successfully completed signalling and rolling stock procurement package delivered by Alstom for the Kochi Metro transit system.',
+    longDescription: 'A flagship urban mobility project in Kerala, executed by France\'s Alstom. The completed scope of work includes advanced Communication-Based Train Control (CBTC) signalling systems and modern rolling stock. Kochi Metro is recognized as one of India\'s greenest metros, utilizing solar energy and sustainable design practices.',
+    location: 'Kochi, India',
     status: 'Completed',
-    completionYear: 2024,
-    image: shibuyaSakura,
+    completionYear: 2023,
+    image: kochiMetro,
     greenMetrics: {
-      leedRating: 'Gold (Certified)',
-      carbonReduction: '35% energy efficiency over baseline designs',
-      renewableEnergy: '100% green energy sourcing',
-      waterSaved: '45% water recycling capacity'
+      leedRating: 'Platinum (Certified)',
+      carbonReduction: 'Offsets 15,000 tons of CO2 annually',
+      renewableEnergy: '100% of stations powered by rooftop solar',
+      waterSaved: 'Rainwater harvesting at all elevated stations'
     },
     featured: false
   },
   {
-    id: 'takanawa-gateway-city',
-    title: 'Takanawa Gateway City Phase 1',
+    id: 'chennai-metro-phase-2-alstom',
+    title: 'Chennai Metro Phase II (Alstom Trains)',
     category: 'Infrastructure',
-    description: 'A large-scale transit-oriented development surrounding Takanawa Gateway Station.',
-    longDescription: 'A large-scale transit-oriented development surrounding Takanawa Gateway Station. The first phase includes commercial buildings, office space, cultural facilities, public open areas, smart-city infrastructure, and integrated transportation links. The development is designed to create a next-generation urban district with sustainable infrastructure and digital technologies.',
-    location: 'Tokyo, Japan',
+    description: 'Ongoing manufacturing and supply of high-tech metro trains for Chennai Metro Phase II by Alstom.',
+    longDescription: 'An ongoing major rolling stock contract awarded to France\'s Alstom for the manufacturing and delivery of energy-efficient metro trains for Chennai Metro Phase II. The project supports Chennai\'s rapid public transit expansion, focusing on passenger comfort, automation, and reduced energy consumption.',
+    location: 'Chennai, India',
+    status: 'Under Construction',
+    completionYear: 2026,
+    image: kochiMetro,
+    greenMetrics: {
+      leedRating: 'Targeting Gold',
+      carbonReduction: '20% energy savings through lightweight train bodies',
+      renewableEnergy: 'N/A'
+    },
+    featured: false
+  },
+  {
+    id: 'delhi-meerut-rrts',
+    title: 'Delhi–Meerut RRTS Signalling (Siemens)',
+    category: 'Infrastructure',
+    description: 'Advanced ETCS Level 2 signalling and telecommunications package by Siemens Mobility for India\'s first RRTS.',
+    longDescription: 'An ongoing high-speed regional transit project in the National Capital Region (NCR), utilizing German technology from Siemens Mobility. The scope covers the installation of European Train Control System (ETCS) Level 2 signalling, advanced telecommunication systems, and automated traffic management. It drastically shrinks travel time between Delhi and Meerut.',
+    location: 'Delhi–Meerut, India',
     status: 'Under Construction',
     completionYear: 2025,
-    image: takanawaGateway,
-    greenMetrics: {
-      leedRating: 'Targeting Platinum',
-      carbonReduction: 'Net-Zero operations footprint targeted',
-      renewableEnergy: 'Smart solar microgrids across all buildings',
-      waterSaved: '100% greywater recycling'
-    },
-    featured: true
-  },
-  {
-    id: 'hokkaido-honshu-hvdc',
-    title: 'Hokkaido–Honshu HVDC Interconnection Expansion',
-    category: 'Infrastructure',
-    description: 'A major national power transmission project designed to strengthen electricity transfer between Hokkaido and Honshu while supporting Japan\'s renewable transition.',
-    longDescription: 'A major national power transmission project designed to strengthen electricity transfer between Hokkaido and Honshu while supporting Japan\'s renewable energy transition. The project includes the construction of new high-voltage direct current (HVDC) transmission corridors, converter stations, underground cable systems, and grid modernization infrastructure. It aims to improve energy security, stabilize electricity supply, and enable large-scale integration of offshore wind generation across northern Japan.',
-    location: 'Hokkaido & Honshu, Japan',
-    status: 'Planning',
-    completionYear: 2032,
-    image: hokkaidoHvdc,
-    greenMetrics: {
-      leedRating: 'Targeting Infrastructure Platinum',
-      carbonReduction: 'Enables 100% integration of northern offshore wind power',
-      renewableEnergy: 'Transmits 600 MW of clean wind energy',
-      waterSaved: 'N/A'
-    },
-    featured: false
-  },
-  {
-    id: 'osaka-ir-resort',
-    title: 'Osaka IR Integrated Resort Development',
-    category: 'Commercial',
-    description: 'A landmark mixed-use tourism and entertainment development being constructed on Yumeshima Island in Osaka.',
-    longDescription: 'A landmark mixed-use tourism and entertainment development being constructed on Yumeshima Island in Osaka. The project includes luxury hotels, convention centers, exhibition halls, entertainment venues, retail facilities, and supporting transport infrastructure. It is expected to significantly boost tourism, create employment opportunities, and strengthen Japan\'s position as a leading international business and leisure destination ahead of long-term regional economic growth.',
-    location: 'Osaka, Japan',
-    status: 'Under Construction',
-    completionYear: 2030,
-    image: osakaResort,
-    greenMetrics: {
-      leedRating: 'Targeting Gold',
-      carbonReduction: 'Carbon-neutral resort operations goal',
-      renewableEnergy: '2.5 MW peak rooftop solar PV array',
-      waterSaved: 'Zero-runoff rainwater recovery'
-    },
-    featured: false
-  },
-  {
-    id: 'tokyo-metropolitan-flood',
-    title: 'Tokyo Metropolitan Underground Flood Protection Expansion',
-    category: 'Infrastructure',
-    description: 'A large-scale urban resilience project focused on expanding Tokyo\'s underground flood protection and stormwater management infrastructure.',
-    longDescription: 'A large-scale urban resilience project focused on expanding Tokyo\'s underground flood protection and stormwater management infrastructure. The development includes deep underground storage tunnels, pumping stations, diversion channels, and advanced flood control systems designed to protect densely populated metropolitan areas from increasingly severe rainfall events. The project supports long-term climate adaptation and urban sustainability objectives.',
-    location: 'Tokyo, Japan',
-    status: 'Planning',
-    completionYear: 2033,
-    image: tokyoFlood,
-    greenMetrics: {
-      leedRating: 'Sustainably certified resilient design',
-      carbonReduction: 'Flood prevention saves millions in replacement emissions',
-      renewableEnergy: 'Energy-efficient water turbine integration',
-      waterSaved: 'Diverts & cleans 500,000 cubic meters of storm runoff'
-    },
-    featured: false
-  },
-  {
-    id: 'hokkaido-offshore-wind',
-    title: 'Hokkaido Offshore Wind Power Development',
-    category: 'Infrastructure',
-    description: 'A large offshore renewable energy project developed to accelerate Japan\'s transition toward carbon neutrality.',
-    longDescription: 'A large offshore renewable energy project developed to accelerate Japan\'s transition toward carbon neutrality. The development includes offshore wind turbine installations, subsea cable networks, offshore substations, grid connection facilities, and marine support infrastructure. The project is expected to deliver substantial clean electricity generation while strengthening domestic renewable energy capacity and reducing dependence on imported fossil fuels.',
-    location: 'Hokkaido, Japan',
-    status: 'Planning',
-    completionYear: 2034,
-    image: hokkaidoWind,
-    greenMetrics: {
-      leedRating: 'Pure Green Infrastructure',
-      carbonReduction: 'Reduces dependency on imported fossil fuels by 100%',
-      renewableEnergy: 'Expected 1.5 GW peak offshore wind output',
-      waterSaved: 'N/A'
-    },
-    featured: false
-  },
-  {
-    id: 'chuo-shinkansen-maglev',
-    title: 'Chuo Shinkansen (Maglev) Completion Project',
-    category: 'Infrastructure',
-    description: 'Japan\'s next-generation high-speed magnetic levitation railway project connecting Tokyo, Nagoya, and Osaka.',
-    longDescription: 'Japan\'s next-generation high-speed magnetic levitation railway project connecting Tokyo, Nagoya, and Osaka through advanced transportation technology. The remaining construction scope includes long-distance tunnels, elevated guideways, seismic-resistant structures, underground stations, electrical systems, and operational infrastructure. Upon completion, the project will significantly reduce travel times, improve intercity connectivity, and enhance Japan\'s national transportation network.',
-    location: 'Tokyo–Nagoya–Osaka, Japan',
-    status: 'Under Construction',
-    completionYear: 2037,
     image: maglevTrain,
     greenMetrics: {
-      leedRating: 'Resilient transit certified',
-      carbonReduction: 'Offsets 70% of intercity aviation carbon footprint',
-      renewableEnergy: 'Powered by 100% clean traction energy',
-      waterSaved: 'Rainwater capture systems on all stations'
+      leedRating: 'Targeting Platinum',
+      carbonReduction: 'Shifts thousands of commuters from highway to low-carbon rail',
+      renewableEnergy: 'Powered by green traction substations'
+    },
+    featured: false
+  },
+  {
+    id: 'mumbai-metro-siemens',
+    title: 'Mumbai Metro Electrification & Automation',
+    category: 'Infrastructure',
+    description: 'Ongoing electrification, traction power supply, and automation systems package by Siemens for Mumbai Metro.',
+    longDescription: 'An ongoing modernization contract by Germany\'s Siemens, delivering electrical substations, overhead catenary lines, traction power supplies, and automated SCADA control systems. The systems ensure reliable, automated, and safe power distribution throughout the expanding Mumbai Metro lines.',
+    location: 'Mumbai, India',
+    status: 'Under Construction',
+    completionYear: 2026,
+    image: mumbaiMetro,
+    greenMetrics: {
+      leedRating: 'Targeting Gold',
+      carbonReduction: 'High-efficiency power lines reduce transmission loss by 15%'
+    },
+    featured: false
+  },
+  {
+    id: 'dedicated-freight-corridor',
+    title: 'Dedicated Freight Corridor Electrification',
+    category: 'Infrastructure',
+    description: 'Railway electrification and signalling package by Siemens for India\'s national freight corridor.',
+    longDescription: 'A massive national logistics project aiming to decouple cargo freight from passenger lines in India. Germany\'s Siemens is executing the complete overhead electrification, power supply sub-stations, and signaling networks. The electrification enables heavy electric locomotives to haul double-stack containers, slashing logistics carbon emissions by up to 50%.',
+    location: 'Multiple States, India',
+    status: 'Under Construction',
+    completionYear: 2027,
+    image: 'https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&q=80&w=1200',
+    greenMetrics: {
+      leedRating: 'Targeting Platinum',
+      carbonReduction: 'Reduces freight carbon footprint by 50% vs road transport'
+    },
+    featured: false
+  },
+  {
+    id: 'multiple-smart-city',
+    title: 'Smart City Sustainable Transport (GIZ)',
+    category: 'Commercial',
+    description: 'Sustainable urban transport and smart green infrastructure consultancy provided by Germany\'s GIZ.',
+    longDescription: 'An ongoing collaborative urban development project funded and guided by Germany\'s GIZ. The scope involves consulting on sustainable urban transport, smart street lighting, pedestrian-friendly corridors, and localized waste management systems. The project supports municipal corporations across India in transitioning into modern, eco-friendly smart cities.',
+    location: 'Various Cities, India',
+    status: 'Under Construction',
+    completionYear: 2026,
+    image: 'https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&q=80&w=1200',
+    greenMetrics: {
+      leedRating: 'Targeting Gold',
+      carbonReduction: 'Supports local municipal carbon mitigation plans'
+    },
+    featured: false
+  },
+  {
+    id: 'mumbai-ahmedabad-high-speed',
+    title: 'Mumbai–Ahmedabad High-Speed Rail (TYPSA)',
+    category: 'Infrastructure',
+    description: 'Detailed engineering and design consultancy support by Spain\'s TYPSA for India\'s bullet train corridor.',
+    longDescription: 'The landmark high-speed rail (bullet train) corridor connecting Mumbai and Ahmedabad. Spain\'s TYPSA is providing detailed engineering design, alignment audits, and structural consultation for the elevated tracks, bridges, and tunnels. The corridor introduces next-generation transit and bio-safety standards to Indian rail.',
+    location: 'Maharashtra & Gujarat, India',
+    status: 'Under Construction',
+    completionYear: 2028,
+    image: maglevTrain,
+    greenMetrics: {
+      leedRating: 'Targeting Platinum',
+      carbonReduction: 'Saves millions of travel hours and commercial aviation emissions'
     },
     featured: true
   },
   {
-    id: 'tokyo-metro-expansion-2',
-    title: 'Tokyo Metro Network Expansion Phase II',
+    id: 'chennai-metro-phase-2-typsa',
+    title: 'Chennai Metro Phase II Design Consultancy',
     category: 'Infrastructure',
-    description: 'A major urban rail expansion project designed to improve connectivity across the Tokyo metropolitan region.',
-    longDescription: 'A major urban rail expansion project designed to improve connectivity across the Tokyo metropolitan region. The project includes the construction of new underground metro tunnels, stations, signaling systems, depot facilities, ventilation structures, and multimodal interchange hubs. It aims to reduce congestion, improve commuter mobility, and support future population growth in the capital region.',
-    location: 'Tokyo, Japan',
+    description: 'Structural and civil design consultancy support by Spain\'s TYPSA for Chennai Metro Phase II.',
+    longDescription: 'Design consultancy contract executed by Spain\'s TYPSA for Chennai Metro Phase II. TYPSA is responsible for the architectural and structural design of key elevated sections, terminal hubs, and alignment interfaces. The sustainable design focuses on light optimization, passive ventilation, and integrated green spaces.',
+    location: 'Chennai, India',
     status: 'Under Construction',
-    completionYear: 2032,
-    image: tokyoMetroExpansion,
+    completionYear: 2026,
+    image: kochiMetro,
     greenMetrics: {
-      leedRating: 'Targeting Platinum',
-      carbonReduction: 'Reduces passenger vehicle carbon emissions by 15,000 tons annually',
-      renewableEnergy: 'Station complexes powered by 100% solar microgrid grids',
-      waterSaved: 'N/A'
+      leedRating: 'Targeting Gold'
     },
     featured: false
   },
   {
-    id: 'osaka-metro-extension',
-    title: 'Osaka Metro Extension Program',
+    id: 'mumbai-trans-harbour',
+    title: 'Mumbai Trans Harbour Link (Fincantieri)',
     category: 'Infrastructure',
-    description: 'A large-scale metro expansion initiative focused on extending existing subway corridors to rapidly developing residential and commercial districts.',
-    longDescription: 'A large-scale metro expansion initiative focused on extending existing subway corridors to rapidly developing residential and commercial districts. The project includes underground stations, rail tunnels, track infrastructure, electrical systems, and modern passenger facilities. The development supports sustainable urban mobility and long-term metropolitan expansion.',
-    location: 'Osaka, Japan',
-    status: 'Under Construction',
-    completionYear: 2031,
-    image: osakaMetroExtension,
+    description: 'Engineering and technological support for packages of Atal Setu by Italy\'s Fincantieri Infrastructure.',
+    longDescription: 'A massive engineering masterpiece spanning 21.8 km across the sea. Italy\'s Fincantieri Infrastructure provided specialized engineering support, structural technology, and design verification for packages of the steel deck and spans. Atal Setu dramatically cuts commute times between Mumbai and Navi Mumbai, reducing traffic congestion.',
+    location: 'Mumbai, India',
+    status: 'Completed',
+    completionYear: 2024,
+    image: 'https://images.unsplash.com/photo-1545624908-160ab15926ec?auto=format&fit=crop&q=80&w=1200',
     greenMetrics: {
-      leedRating: 'Targeting Gold',
-      carbonReduction: 'Reduces city congestion footprints by 20%',
-      renewableEnergy: 'Regenerative braking energy recycling systems',
-      waterSaved: 'Rainwater recovery on elevated platforms'
+      leedRating: 'Certified Resilient Infrastructure',
+      carbonReduction: 'Saves 25,000 liters of fuel daily by streamlining traffic'
     },
     featured: false
   },
   {
-    id: 'yokohama-urban-metro',
-    title: 'Yokohama Urban Metro Expansion',
+    id: 'mumbai-metro-abb',
+    title: 'Mumbai Metro Electrification (ABB)',
     category: 'Infrastructure',
-    description: 'A strategic urban transportation project aimed at expanding Yokohama\'s rapid transit network with new metro corridors and interchange stations.',
-    longDescription: 'A strategic urban transportation project aimed at expanding Yokohama\'s rapid transit network with new metro corridors and interchange stations. The project includes underground civil works, tunnel boring operations, elevated sections, depot construction, and digital train control systems. It is expected to improve regional connectivity and reduce road congestion.',
-    location: 'Yokohama, Japan',
+    description: 'Power distribution, electrification, and switchgear technologies supplied by Switzerland\'s ABB.',
+    longDescription: 'Ongoing electrification package by Switzerland\'s ABB, supplying state-of-the-art power distribution substations, high-voltage switchgears, and digital grid monitoring systems. The technology protects the metro\'s electric network against power surges while maximizing electrical efficiency.',
+    location: 'Mumbai, India',
+    status: 'Under Construction',
+    completionYear: 2026,
+    image: mumbaiMetro,
+    greenMetrics: {
+      leedRating: 'Targeting Gold'
+    },
+    featured: false
+  },
+  {
+    id: 'smart-grid-projects',
+    title: 'National Smart Grid Communication (Ericsson)',
+    category: 'Commercial',
+    description: 'Digital communication infrastructure and smart grid networking consultancy by Sweden\'s Ericsson.',
+    longDescription: 'An ongoing grid modernization project utilizing Sweden\'s Ericsson\'s advanced digital communication networks. The scope includes deploying smart meters, real-time wireless sensors, and cellular IoT infrastructure. The smart grid enables power utilities to optimize electricity distribution, reduce load shedding, and integrate household solar arrays.',
+    location: 'Multiple States, India',
+    status: 'Under Construction',
+    completionYear: 2027,
+    image: 'https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&q=80&w=1200',
+    greenMetrics: {
+      leedRating: 'Targeting Smart Grid Certification',
+      carbonReduction: 'Prevents electricity theft and wastes by up to 20%'
+    },
+    featured: false
+  },
+  {
+    id: 'offshore-wind-projects',
+    title: 'Tamil Nadu & Gujarat Offshore Wind',
+    category: 'Infrastructure',
+    description: 'Large-scale offshore wind development and marine planning led by Denmark\'s Ørsted.',
+    longDescription: 'A pioneering offshore wind development project off the coasts of Tamil Nadu and Gujarat. Supported by Denmark\'s Ørsted, the scope covers wind mapping, subsea cable routes, and turbine layout planning. The project will install India\'s first mega-scale offshore wind farm, feeding clean energy into the national grid.',
+    location: 'Tamil Nadu & Gujarat, India',
     status: 'Planning',
-    completionYear: 2033,
-    image: yokohamaMetroExpansion,
+    completionYear: 2029,
+    image: hokkaidoWind,
     greenMetrics: {
-      leedRating: 'Sustainably certified design',
-      carbonReduction: 'Avoids 8,500 MT of CO2 annually through shifted traffic patterns',
-      renewableEnergy: 'Depot rooftop solar arrays',
-      waterSaved: 'Permeable station plazas'
+      leedRating: 'Targeting Green Energy Gold',
+      carbonReduction: 'Expected to displace 5 million tons of coal power annually',
+      renewableEnergy: '1.0 GW offshore wind peak capacity'
+    },
+    featured: true
+  },
+  {
+    id: 'inland-waterways',
+    title: 'Inland Waterways Port Engineering',
+    category: 'Infrastructure',
+    description: 'Port and water engineering consultancy provided by Netherlands\' Royal HaskoningDHV.',
+    longDescription: 'An ongoing engineering consultancy project for National Waterways, led by Royal HaskoningDHV from the Netherlands. The scope includes dredging design, terminal planning, and cargo terminal engineering. The project revitalizes river transport as an eco-friendly cargo route, easing highway traffic.',
+    location: 'Ganges & Brahmaputra Rivers, India',
+    status: 'Under Construction',
+    completionYear: 2027,
+    image: 'https://images.unsplash.com/photo-1505705694340-019e1e335916?auto=format&fit=crop&q=80&w=1200',
+    greenMetrics: {
+      leedRating: 'Sustainably Certified Waterway'
     },
     featured: false
   },
   {
-    id: 'nagoya-metro-green-extension',
-    title: 'Nagoya Metro Green Line Extension',
+    id: 'chennai-visakhapatnam-ports',
+    title: 'Chennai & Visakhapatnam Port Planning',
     category: 'Infrastructure',
-    description: 'A metro rail development project extending rapid transit services into newly developed suburban communities surrounding Nagoya.',
-    longDescription: 'A metro rail development project extending rapid transit services into newly developed suburban communities surrounding Nagoya. The scope includes tunnel construction, station development, maintenance depots, signaling equipment, and power distribution infrastructure. The project will support urban expansion and environmentally sustainable transportation.',
-    location: 'Nagoya, Japan',
+    description: 'Modern port master planning and marine engineering consultancy by Netherlands\' Royal HaskoningDHV.',
+    longDescription: 'Comprehensive port modernization and environmental planning by the Netherlands\' Royal HaskoningDHV. The consultancy guides dock expansion, breakwater construction, and eco-friendly cargo logistics systems. The plans emphasize carbon reduction, automated handling, and marine habitat protection.',
+    location: 'Chennai & Visakhapatnam, India',
     status: 'Under Construction',
-    completionYear: 2031,
-    image: nagoyaMetroGreen,
+    completionYear: 2027,
+    image: 'https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&q=80&w=1200',
     greenMetrics: {
-      leedRating: 'Targeting Gold',
-      carbonReduction: 'Offsets suburban transit footprints by 25%',
-      renewableEnergy: 'High-efficiency LED systems and smart grids',
-      waterSaved: 'Closed-loop depot wash water systems'
+      leedRating: 'Targeting Green Port Certification'
     },
     featured: false
   },
   {
-    id: 'fukuoka-metro-network',
-    title: 'Fukuoka Metro Network Expansion',
+    id: 'mumbai-metro-mott',
+    title: 'Mumbai Metro Engineering Consultancy',
     category: 'Infrastructure',
-    description: 'A comprehensive metro expansion project designed to enhance public transportation capacity across Fukuoka City.',
-    longDescription: 'A comprehensive metro expansion project designed to enhance public transportation capacity across Fukuoka City. The project includes additional underground stations, rail tunnels, smart ticketing systems, maintenance facilities, and integrated transport hubs. The expansion will improve passenger accessibility and encourage greater public transport usage.',
-    location: 'Fukuoka, Japan',
+    description: 'General engineering consultancy and construction supervision by UK\'s Mott MacDonald for Mumbai Metro.',
+    longDescription: 'Ongoing engineering supervision and quality auditing contract by the UK\'s Mott MacDonald. The consultancy monitors construction quality, underground drilling parameters, and structural integrity across multiple lines of the Mumbai Metro network, ensuring long-term safety and ESG compliance.',
+    location: 'Mumbai, India',
     status: 'Under Construction',
-    completionYear: 2032,
-    image: fukuokaMetroExpansion,
+    completionYear: 2026,
+    image: mumbaiMetro,
+    greenMetrics: {
+      leedRating: 'Targeting Gold'
+    },
+    featured: false
+  },
+  {
+    id: 'national-highways',
+    title: 'National Highway Design & Consultancy',
+    category: 'Infrastructure',
+    description: 'Sustainable highway design and structural consultancy support by UK\'s AtkinsRéalis.',
+    longDescription: 'Ongoing national highway consultancy contract executed by the UK\'s AtkinsRéalis. The scope includes highway alignment design, bridge structural analysis, and intelligent transport systems (ITS) integration. The designs focus on soil preservation, bio-filtration drainage, and reducing traffic congestion.',
+    location: 'Multiple States, India',
+    status: 'Under Construction',
+    completionYear: 2026,
+    image: 'https://images.unsplash.com/photo-1590486803833-1c5dc8ddd4c8?auto=format&fit=crop&q=80&w=1200',
+    greenMetrics: {
+      leedRating: 'Targeting Green Highway Certification'
+    },
+    featured: false
+  },
+  {
+    id: 'mumbai-metro-doppelmayr',
+    title: 'Mumbai Metro Ropeway & Cable Transit',
+    category: 'Infrastructure',
+    description: 'Successfully completed ropeway feeder and urban cable car transit system by Austria\'s Doppelmayr.',
+    longDescription: 'An innovative urban ropeway feeder transit system executed by Austria\'s Doppelmayr. The completed project connects dense neighborhoods directly to major Mumbai Metro stations via overhead cable cars. The electric ropeway provides a zero-emission, fast, and traffic-free feeder option for thousands of daily commuters.',
+    location: 'Mumbai, India',
+    status: 'Completed',
+    completionYear: 2024,
+    image: 'https://images.unsplash.com/photo-1520106212299-d99c443e4568?auto=format&fit=crop&q=80&w=1200',
     greenMetrics: {
       leedRating: 'Platinum (Certified)',
-      carbonReduction: 'Promotes low-carbon commuting to reduce city emissions by 12,000 MT CO2/year',
-      renewableEnergy: '100% clean power purchase agreement',
-      waterSaved: 'Graywater usage for all public station facilities'
+      carbonReduction: 'Eliminates local auto-rickshaw emissions by 100%'
     },
     featured: false
   },
   {
-    id: 'sapporo-metro-mobility',
-    title: 'Sapporo Metro Future Mobility Expansion',
+    id: 'ports-in-india-jan-de-nul',
+    title: 'Indian Ports Marine Dredging (Jan De Nul)',
     category: 'Infrastructure',
-    description: 'A next-generation metro development project extending rapid transit services to emerging residential districts in Sapporo.',
-    longDescription: 'A next-generation metro development project extending rapid transit services to emerging residential districts in Sapporo. The project includes new underground rail corridors, stations, maintenance depots, electrical substations, and intelligent train control technology. It supports sustainable urban development and improved winter transportation resilience.',
-    location: 'Sapporo, Japan',
-    status: 'Planning',
-    completionYear: 2034,
-    image: sapporoMetroMobility,
-    greenMetrics: {
-      leedRating: 'Certified sustainable infrastructure',
-      carbonReduction: 'Winter transit energy savings over diesel buses',
-      renewableEnergy: 'Geothermal heat pumps for platform heating',
-      waterSaved: 'Meltwater capture and filtration loops'
-    },
-    featured: false
-  },
-  {
-    id: 'kyoto-urban-metro',
-    title: 'Kyoto Urban Metro Development Project',
-    category: 'Infrastructure',
-    description: 'A strategic underground railway development focused on strengthening public transportation across Kyoto while preserving the city\'s historic landscape.',
-    longDescription: 'A strategic underground railway development focused on strengthening public transportation across Kyoto while preserving the city\'s historic landscape. The project includes deep underground stations, tunnel construction, modern signaling systems, and integrated interchange facilities. It aims to reduce traffic congestion and improve commuter efficiency.',
-    location: 'Kyoto, Japan',
-    status: 'Planning',
-    completionYear: 2033,
-    image: kyotoMetroDevelopment,
-    greenMetrics: {
-      leedRating: 'Targeting Platinum',
-      carbonReduction: 'Minimizes surface traffic and historical street smog',
-      renewableEnergy: 'Subterranean heat dissipation energy harvesting',
-      waterSaved: 'Historical canal water protection design'
-    },
-    featured: false
-  },
-  {
-    id: 'kobe-metro-extension',
-    title: 'Kobe Metro Extension Project',
-    category: 'Infrastructure',
-    description: 'An urban rail infrastructure project expanding metro connectivity between Kobe\'s commercial districts, residential zones, and port facilities.',
-    longDescription: 'An urban rail infrastructure project expanding metro connectivity between Kobe\'s commercial districts, residential zones, and port facilities. The development includes underground tunnels, elevated rail sections, passenger stations, depot construction, and advanced operational control systems. The project enhances regional mobility and economic development.',
-    location: 'Kobe, Japan',
+    description: 'Dredging, soil reclamation, and marine infrastructure works by Belgium\'s Jan De Nul.',
+    longDescription: 'Ongoing marine infrastructure and capital dredging operations executed by Belgium\'s Jan De Nul. The scope involves deepening port channels, eco-friendly soil reclamation, and harbor breakwater construction. The project uses advanced trailing suction hopper dredgers equipped with exhaust gas filtering.',
+    location: 'Various Ports, India',
     status: 'Under Construction',
-    completionYear: 2032,
-    image: kobeMetroExtension,
+    completionYear: 2026,
+    image: 'https://images.unsplash.com/photo-1518241353330-0f7941c2d9b5?auto=format&fit=crop&q=80&w=1200',
     greenMetrics: {
-      leedRating: 'Targeting Gold',
-      carbonReduction: 'Port logistics transport carbon offset',
-      renewableEnergy: 'Solar-powered port rail depots',
-      waterSaved: 'Stormwater drainage bioretention'
-    },
-    featured: false
-  },
-  {
-    id: 'sendai-metro-expansion',
-    title: 'Sendai Metro Expansion Program',
-    category: 'Infrastructure',
-    description: 'A metropolitan rail expansion initiative designed to improve accessibility across Sendai\'s growing urban areas.',
-    longDescription: 'A metropolitan rail expansion initiative designed to improve accessibility across Sendai\'s growing urban areas. The project includes new underground stations, tunnel excavation, rail infrastructure, maintenance facilities, and integrated transport terminals. The expansion supports sustainable transportation and regional economic growth.',
-    location: 'Sendai, Japan',
-    status: 'Under Construction',
-    completionYear: 2031,
-    image: sendaiMetroExpansion,
-    greenMetrics: {
-      leedRating: 'Gold (Certified)',
-      carbonReduction: 'Reduces intercity driving dependencies',
-      renewableEnergy: 'Smart lighting and energy-efficient substations',
-      waterSaved: 'Platform graywater flushing'
-    },
-    featured: false
-  },
-  {
-    id: 'hiroshima-metro-transit',
-    title: 'Hiroshima Metro Rapid Transit Development',
-    category: 'Infrastructure',
-    description: 'A modern urban rail development project introducing new metro corridors to improve connectivity across Hiroshima.',
-    longDescription: 'A modern urban rail development project introducing new metro corridors to improve connectivity across Hiroshima. The project includes underground rail construction, station complexes, electrical infrastructure, depot facilities, and intelligent transportation systems. It aims to promote low-carbon urban mobility and efficient commuter services.',
-    location: 'Hiroshima, Japan',
-    status: 'Planning',
-    completionYear: 2035,
-    image: hiroshimaMetroTransit,
-    greenMetrics: {
-      leedRating: 'Targeting Platinum',
-      carbonReduction: 'Promotes low-carbon urban mobility',
-      renewableEnergy: 'Rooftop photovoltaic arrays on all stations',
-      waterSaved: '100% station runoff captured'
-    },
-    featured: false
-  },
-  {
-    id: 'chiba-metro-corridor',
-    title: 'Chiba Metro Corridor Development',
-    category: 'Infrastructure',
-    description: 'A new metro corridor project designed to improve public transportation links between residential suburbs and central business districts.',
-    longDescription: 'A new metro corridor project designed to improve public transportation links between residential suburbs and central business districts. The project includes underground tunnels, passenger stations, maintenance depots, power systems, and digital railway operations. The development supports long-term urban expansion and sustainable commuting.',
-    location: 'Chiba, Japan',
-    status: 'Planning',
-    completionYear: 2033,
-    image: chibaMetroCorridor,
-    greenMetrics: {
-      leedRating: 'Targeting Gold',
-      carbonReduction: 'Reduces commuter road usage and peak traffic emissions',
-      renewableEnergy: 'Solar-powered suburban terminal buildings',
-      waterSaved: 'Rainwater-supplied landscape irrigation'
-    },
-    featured: false
-  },
-  {
-    id: 'kawasaki-metro-transit',
-    title: 'Kawasaki Metro Transit Expansion',
-    category: 'Infrastructure',
-    description: 'A large urban transit project expanding metro services across Kawasaki through the construction of new underground rail corridors and multimodal transport hubs.',
-    longDescription: 'A large urban transit project expanding metro services across Kawasaki through the construction of new underground rail corridors and multimodal transport hubs. The project incorporates modern signaling technology, station infrastructure, maintenance facilities, and passenger safety systems to accommodate increasing travel demand.',
-    location: 'Kawasaki, Japan',
-    status: 'Under Construction',
-    completionYear: 2032,
-    image: kawasakiMetroTransit,
-    greenMetrics: {
-      leedRating: 'Targeting Gold',
-      carbonReduction: 'Reduces industrial corridor vehicle emissions',
-      renewableEnergy: 'Waste-heat recovery from ventilation shafts',
-      waterSaved: 'Industrial water reuse for depots'
-    },
-    featured: false
-  },
-  {
-    id: 'greater-tokyo-orbital',
-    title: 'Greater Tokyo Orbital Metro Line',
-    category: 'Infrastructure',
-    description: 'A high-capacity orbital metro railway designed to improve cross-city connectivity without requiring travel through central Tokyo.',
-    longDescription: 'A high-capacity orbital metro railway designed to improve cross-city connectivity without requiring travel through central Tokyo. The project includes extensive underground tunnel construction, interchange stations, depot facilities, electrical substations, and automated train operations. The development will significantly improve network efficiency and passenger movement.',
-    location: 'Tokyo Metropolitan Area, Japan',
-    status: 'Planning',
-    completionYear: 2036,
-    image: greaterTokyoOrbital,
-    greenMetrics: {
-      leedRating: 'Targeting Platinum',
-      carbonReduction: 'Saves millions of commuter hours and high carbon transit bypasses',
-      renewableEnergy: '100% renewable traction power sourcing',
-      waterSaved: 'Permeable ground infiltration design'
-    },
-    featured: false
-  },
-  {
-    id: 'osaka-smart-metro-modernization',
-    title: 'Osaka Smart Metro Modernization & Expansion',
-    category: 'Infrastructure',
-    description: 'A combined modernization and expansion program introducing new metro lines alongside upgrades to existing infrastructure.',
-    longDescription: 'A combined modernization and expansion program introducing new metro lines alongside upgrades to existing infrastructure. The project includes station redevelopment, tunnel extensions, communication-based train control systems, energy-efficient electrical infrastructure, and accessible passenger facilities. It supports the city\'s long-term transportation strategy.',
-    location: 'Osaka, Japan',
-    status: 'Planning',
-    completionYear: 2034,
-    image: osakaSmartMetro,
-    greenMetrics: {
-      leedRating: 'Platinum (Certified)',
-      carbonReduction: '30% energy efficiency savings through smart control grids',
-      renewableEnergy: 'Regenerative braking energy recovery',
-      waterSaved: '40% water recycling capacity'
-    },
-    featured: false
-  },
-  {
-    id: 'nagoya-underground-rail',
-    title: 'Nagoya Metropolitan Underground Rail Development',
-    category: 'Infrastructure',
-    description: 'A major underground railway construction program connecting new residential, commercial, and industrial districts throughout the Nagoya metropolitan region.',
-    longDescription: 'A major underground railway construction program connecting new residential, commercial, and industrial districts throughout the Nagoya metropolitan region. The project includes deep tunnel excavation, station construction, rail systems, maintenance depots, ventilation facilities, and smart transportation technology to enhance regional mobility.',
-    location: 'Nagoya, Japan',
-    status: 'Planning',
-    completionYear: 2035,
-    image: nagoyaUndergroundRail,
-    greenMetrics: {
-      leedRating: 'Targeting Gold',
-      carbonReduction: 'Shifts logistics and commuter vehicles off regional roads',
-      renewableEnergy: 'Rooftop photovoltaic arrays on all depots',
-      waterSaved: '100% storm runoff captured & recycled'
+      leedRating: 'Targeting Green Port Certification'
     },
     featured: false
   }
