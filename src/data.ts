@@ -18,6 +18,22 @@ import tokyoFlood from './assets/images/tokyo_flood.png';
 import hokkaidoWind from './assets/images/hokkaido_wind.png';
 import maglevTrain from './assets/images/maglev_train.png';
 
+import tokyoMetroExpansion from './assets/images/tokyo_metro_expansion.png';
+import osakaMetroExtension from './assets/images/osaka_metro_extension.png';
+import yokohamaMetroExpansion from './assets/images/yokohama_metro_expansion.png';
+import nagoyaMetroGreen from './assets/images/nagoya_metro_green.png';
+import fukuokaMetroExpansion from './assets/images/fukuoka_metro_expansion.png';
+import sapporoMetroMobility from './assets/images/sapporo_metro_mobility.png';
+import kyotoMetroDevelopment from './assets/images/kyoto_metro_development.png';
+import kobeMetroExtension from './assets/images/kobe_metro_extension.png';
+import sendaiMetroExpansion from './assets/images/sendai_metro_expansion.png';
+import hiroshimaMetroTransit from './assets/images/hiroshima_metro_transit.png';
+import chibaMetroCorridor from './assets/images/chiba_metro_corridor.png';
+import kawasakiMetroTransit from './assets/images/kawasaki_metro_transit.png';
+import greaterTokyoOrbital from './assets/images/greater_tokyo_orbital.png';
+import osakaSmartMetro from './assets/images/osaka_smart_metro.png';
+import nagoyaUndergroundRail from './assets/images/nagoya_underground_rail.png';
+
 export const PROJECTS: Project[] = [
   {
     id: 'haneda-airport-expansion',
@@ -198,6 +214,276 @@ export const PROJECTS: Project[] = [
       waterSaved: 'Rainwater capture systems on all stations'
     },
     featured: true
+  },
+  {
+    id: 'tokyo-metro-expansion-2',
+    title: 'Tokyo Metro Network Expansion Phase II',
+    category: 'Infrastructure',
+    description: 'A major urban rail expansion project designed to improve connectivity across the Tokyo metropolitan region.',
+    longDescription: 'A major urban rail expansion project designed to improve connectivity across the Tokyo metropolitan region. The project includes the construction of new underground metro tunnels, stations, signaling systems, depot facilities, ventilation structures, and multimodal interchange hubs. It aims to reduce congestion, improve commuter mobility, and support future population growth in the capital region.',
+    location: 'Tokyo, Japan',
+    status: 'Under Construction',
+    completionYear: 2032,
+    image: tokyoMetroExpansion,
+    greenMetrics: {
+      leedRating: 'Targeting Platinum',
+      carbonReduction: 'Reduces passenger vehicle carbon emissions by 15,000 tons annually',
+      renewableEnergy: 'Station complexes powered by 100% solar microgrid grids',
+      waterSaved: 'N/A'
+    },
+    featured: false
+  },
+  {
+    id: 'osaka-metro-extension',
+    title: 'Osaka Metro Extension Program',
+    category: 'Infrastructure',
+    description: 'A large-scale metro expansion initiative focused on extending existing subway corridors to rapidly developing residential and commercial districts.',
+    longDescription: 'A large-scale metro expansion initiative focused on extending existing subway corridors to rapidly developing residential and commercial districts. The project includes underground stations, rail tunnels, track infrastructure, electrical systems, and modern passenger facilities. The development supports sustainable urban mobility and long-term metropolitan expansion.',
+    location: 'Osaka, Japan',
+    status: 'Under Construction',
+    completionYear: 2031,
+    image: osakaMetroExtension,
+    greenMetrics: {
+      leedRating: 'Targeting Gold',
+      carbonReduction: 'Reduces city congestion footprints by 20%',
+      renewableEnergy: 'Regenerative braking energy recycling systems',
+      waterSaved: 'Rainwater recovery on elevated platforms'
+    },
+    featured: false
+  },
+  {
+    id: 'yokohama-urban-metro',
+    title: 'Yokohama Urban Metro Expansion',
+    category: 'Infrastructure',
+    description: 'A strategic urban transportation project aimed at expanding Yokohama\'s rapid transit network with new metro corridors and interchange stations.',
+    longDescription: 'A strategic urban transportation project aimed at expanding Yokohama\'s rapid transit network with new metro corridors and interchange stations. The project includes underground civil works, tunnel boring operations, elevated sections, depot construction, and digital train control systems. It is expected to improve regional connectivity and reduce road congestion.',
+    location: 'Yokohama, Japan',
+    status: 'Planning',
+    completionYear: 2033,
+    image: yokohamaMetroExpansion,
+    greenMetrics: {
+      leedRating: 'Sustainably certified design',
+      carbonReduction: 'Avoids 8,500 MT of CO2 annually through shifted traffic patterns',
+      renewableEnergy: 'Depot rooftop solar arrays',
+      waterSaved: 'Permeable station plazas'
+    },
+    featured: false
+  },
+  {
+    id: 'nagoya-metro-green-extension',
+    title: 'Nagoya Metro Green Line Extension',
+    category: 'Infrastructure',
+    description: 'A metro rail development project extending rapid transit services into newly developed suburban communities surrounding Nagoya.',
+    longDescription: 'A metro rail development project extending rapid transit services into newly developed suburban communities surrounding Nagoya. The scope includes tunnel construction, station development, maintenance depots, signaling equipment, and power distribution infrastructure. The project will support urban expansion and environmentally sustainable transportation.',
+    location: 'Nagoya, Japan',
+    status: 'Under Construction',
+    completionYear: 2031,
+    image: nagoyaMetroGreen,
+    greenMetrics: {
+      leedRating: 'Targeting Gold',
+      carbonReduction: 'Offsets suburban transit footprints by 25%',
+      renewableEnergy: 'High-efficiency LED systems and smart grids',
+      waterSaved: 'Closed-loop depot wash water systems'
+    },
+    featured: false
+  },
+  {
+    id: 'fukuoka-metro-network',
+    title: 'Fukuoka Metro Network Expansion',
+    category: 'Infrastructure',
+    description: 'A comprehensive metro expansion project designed to enhance public transportation capacity across Fukuoka City.',
+    longDescription: 'A comprehensive metro expansion project designed to enhance public transportation capacity across Fukuoka City. The project includes additional underground stations, rail tunnels, smart ticketing systems, maintenance facilities, and integrated transport hubs. The expansion will improve passenger accessibility and encourage greater public transport usage.',
+    location: 'Fukuoka, Japan',
+    status: 'Under Construction',
+    completionYear: 2032,
+    image: fukuokaMetroExpansion,
+    greenMetrics: {
+      leedRating: 'Platinum (Certified)',
+      carbonReduction: 'Promotes low-carbon commuting to reduce city emissions by 12,000 MT CO2/year',
+      renewableEnergy: '100% clean power purchase agreement',
+      waterSaved: 'Graywater usage for all public station facilities'
+    },
+    featured: false
+  },
+  {
+    id: 'sapporo-metro-mobility',
+    title: 'Sapporo Metro Future Mobility Expansion',
+    category: 'Infrastructure',
+    description: 'A next-generation metro development project extending rapid transit services to emerging residential districts in Sapporo.',
+    longDescription: 'A next-generation metro development project extending rapid transit services to emerging residential districts in Sapporo. The project includes new underground rail corridors, stations, maintenance depots, electrical substations, and intelligent train control technology. It supports sustainable urban development and improved winter transportation resilience.',
+    location: 'Sapporo, Japan',
+    status: 'Planning',
+    completionYear: 2034,
+    image: sapporoMetroMobility,
+    greenMetrics: {
+      leedRating: 'Certified sustainable infrastructure',
+      carbonReduction: 'Winter transit energy savings over diesel buses',
+      renewableEnergy: 'Geothermal heat pumps for platform heating',
+      waterSaved: 'Meltwater capture and filtration loops'
+    },
+    featured: false
+  },
+  {
+    id: 'kyoto-urban-metro',
+    title: 'Kyoto Urban Metro Development Project',
+    category: 'Infrastructure',
+    description: 'A strategic underground railway development focused on strengthening public transportation across Kyoto while preserving the city\'s historic landscape.',
+    longDescription: 'A strategic underground railway development focused on strengthening public transportation across Kyoto while preserving the city\'s historic landscape. The project includes deep underground stations, tunnel construction, modern signaling systems, and integrated interchange facilities. It aims to reduce traffic congestion and improve commuter efficiency.',
+    location: 'Kyoto, Japan',
+    status: 'Planning',
+    completionYear: 2033,
+    image: kyotoMetroDevelopment,
+    greenMetrics: {
+      leedRating: 'Targeting Platinum',
+      carbonReduction: 'Minimizes surface traffic and historical street smog',
+      renewableEnergy: 'Subterranean heat dissipation energy harvesting',
+      waterSaved: 'Historical canal water protection design'
+    },
+    featured: false
+  },
+  {
+    id: 'kobe-metro-extension',
+    title: 'Kobe Metro Extension Project',
+    category: 'Infrastructure',
+    description: 'An urban rail infrastructure project expanding metro connectivity between Kobe\'s commercial districts, residential zones, and port facilities.',
+    longDescription: 'An urban rail infrastructure project expanding metro connectivity between Kobe\'s commercial districts, residential zones, and port facilities. The development includes underground tunnels, elevated rail sections, passenger stations, depot construction, and advanced operational control systems. The project enhances regional mobility and economic development.',
+    location: 'Kobe, Japan',
+    status: 'Under Construction',
+    completionYear: 2032,
+    image: kobeMetroExtension,
+    greenMetrics: {
+      leedRating: 'Targeting Gold',
+      carbonReduction: 'Port logistics transport carbon offset',
+      renewableEnergy: 'Solar-powered port rail depots',
+      waterSaved: 'Stormwater drainage bioretention'
+    },
+    featured: false
+  },
+  {
+    id: 'sendai-metro-expansion',
+    title: 'Sendai Metro Expansion Program',
+    category: 'Infrastructure',
+    description: 'A metropolitan rail expansion initiative designed to improve accessibility across Sendai\'s growing urban areas.',
+    longDescription: 'A metropolitan rail expansion initiative designed to improve accessibility across Sendai\'s growing urban areas. The project includes new underground stations, tunnel excavation, rail infrastructure, maintenance facilities, and integrated transport terminals. The expansion supports sustainable transportation and regional economic growth.',
+    location: 'Sendai, Japan',
+    status: 'Under Construction',
+    completionYear: 2031,
+    image: sendaiMetroExpansion,
+    greenMetrics: {
+      leedRating: 'Gold (Certified)',
+      carbonReduction: 'Reduces intercity driving dependencies',
+      renewableEnergy: 'Smart lighting and energy-efficient substations',
+      waterSaved: 'Platform graywater flushing'
+    },
+    featured: false
+  },
+  {
+    id: 'hiroshima-metro-transit',
+    title: 'Hiroshima Metro Rapid Transit Development',
+    category: 'Infrastructure',
+    description: 'A modern urban rail development project introducing new metro corridors to improve connectivity across Hiroshima.',
+    longDescription: 'A modern urban rail development project introducing new metro corridors to improve connectivity across Hiroshima. The project includes underground rail construction, station complexes, electrical infrastructure, depot facilities, and intelligent transportation systems. It aims to promote low-carbon urban mobility and efficient commuter services.',
+    location: 'Hiroshima, Japan',
+    status: 'Planning',
+    completionYear: 2035,
+    image: hiroshimaMetroTransit,
+    greenMetrics: {
+      leedRating: 'Targeting Platinum',
+      carbonReduction: 'Promotes low-carbon urban mobility',
+      renewableEnergy: 'Rooftop photovoltaic arrays on all stations',
+      waterSaved: '100% station runoff captured'
+    },
+    featured: false
+  },
+  {
+    id: 'chiba-metro-corridor',
+    title: 'Chiba Metro Corridor Development',
+    category: 'Infrastructure',
+    description: 'A new metro corridor project designed to improve public transportation links between residential suburbs and central business districts.',
+    longDescription: 'A new metro corridor project designed to improve public transportation links between residential suburbs and central business districts. The project includes underground tunnels, passenger stations, maintenance depots, power systems, and digital railway operations. The development supports long-term urban expansion and sustainable commuting.',
+    location: 'Chiba, Japan',
+    status: 'Planning',
+    completionYear: 2033,
+    image: chibaMetroCorridor,
+    greenMetrics: {
+      leedRating: 'Targeting Gold',
+      carbonReduction: 'Reduces commuter road usage and peak traffic emissions',
+      renewableEnergy: 'Solar-powered suburban terminal buildings',
+      waterSaved: 'Rainwater-supplied landscape irrigation'
+    },
+    featured: false
+  },
+  {
+    id: 'kawasaki-metro-transit',
+    title: 'Kawasaki Metro Transit Expansion',
+    category: 'Infrastructure',
+    description: 'A large urban transit project expanding metro services across Kawasaki through the construction of new underground rail corridors and multimodal transport hubs.',
+    longDescription: 'A large urban transit project expanding metro services across Kawasaki through the construction of new underground rail corridors and multimodal transport hubs. The project incorporates modern signaling technology, station infrastructure, maintenance facilities, and passenger safety systems to accommodate increasing travel demand.',
+    location: 'Kawasaki, Japan',
+    status: 'Under Construction',
+    completionYear: 2032,
+    image: kawasakiMetroTransit,
+    greenMetrics: {
+      leedRating: 'Targeting Gold',
+      carbonReduction: 'Reduces industrial corridor vehicle emissions',
+      renewableEnergy: 'Waste-heat recovery from ventilation shafts',
+      waterSaved: 'Industrial water reuse for depots'
+    },
+    featured: false
+  },
+  {
+    id: 'greater-tokyo-orbital',
+    title: 'Greater Tokyo Orbital Metro Line',
+    category: 'Infrastructure',
+    description: 'A high-capacity orbital metro railway designed to improve cross-city connectivity without requiring travel through central Tokyo.',
+    longDescription: 'A high-capacity orbital metro railway designed to improve cross-city connectivity without requiring travel through central Tokyo. The project includes extensive underground tunnel construction, interchange stations, depot facilities, electrical substations, and automated train operations. The development will significantly improve network efficiency and passenger movement.',
+    location: 'Tokyo Metropolitan Area, Japan',
+    status: 'Planning',
+    completionYear: 2036,
+    image: greaterTokyoOrbital,
+    greenMetrics: {
+      leedRating: 'Targeting Platinum',
+      carbonReduction: 'Saves millions of commuter hours and high carbon transit bypasses',
+      renewableEnergy: '100% renewable traction power sourcing',
+      waterSaved: 'Permeable ground infiltration design'
+    },
+    featured: false
+  },
+  {
+    id: 'osaka-smart-metro-modernization',
+    title: 'Osaka Smart Metro Modernization & Expansion',
+    category: 'Infrastructure',
+    description: 'A combined modernization and expansion program introducing new metro lines alongside upgrades to existing infrastructure.',
+    longDescription: 'A combined modernization and expansion program introducing new metro lines alongside upgrades to existing infrastructure. The project includes station redevelopment, tunnel extensions, communication-based train control systems, energy-efficient electrical infrastructure, and accessible passenger facilities. It supports the city\'s long-term transportation strategy.',
+    location: 'Osaka, Japan',
+    status: 'Planning',
+    completionYear: 2034,
+    image: osakaSmartMetro,
+    greenMetrics: {
+      leedRating: 'Platinum (Certified)',
+      carbonReduction: '30% energy efficiency savings through smart control grids',
+      renewableEnergy: 'Regenerative braking energy recovery',
+      waterSaved: '40% water recycling capacity'
+    },
+    featured: false
+  },
+  {
+    id: 'nagoya-underground-rail',
+    title: 'Nagoya Metropolitan Underground Rail Development',
+    category: 'Infrastructure',
+    description: 'A major underground railway construction program connecting new residential, commercial, and industrial districts throughout the Nagoya metropolitan region.',
+    longDescription: 'A major underground railway construction program connecting new residential, commercial, and industrial districts throughout the Nagoya metropolitan region. The project includes deep tunnel excavation, station construction, rail systems, maintenance depots, ventilation facilities, and smart transportation technology to enhance regional mobility.',
+    location: 'Nagoya, Japan',
+    status: 'Planning',
+    completionYear: 2035,
+    image: nagoyaUndergroundRail,
+    greenMetrics: {
+      leedRating: 'Targeting Gold',
+      carbonReduction: 'Shifts logistics and commuter vehicles off regional roads',
+      renewableEnergy: 'Rooftop photovoltaic arrays on all depots',
+      waterSaved: '100% storm runoff captured & recycled'
+    },
+    featured: false
   }
 ];
 
