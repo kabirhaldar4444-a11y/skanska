@@ -8,32 +8,38 @@ import { motion, AnimatePresence } from 'motion/react';
 import { Leaf, ArrowRight, ShieldCheck, Cpu, Building2, RefreshCw, Sparkles, ChevronLeft, ChevronRight } from 'lucide-react';
 import { PROJECTS, ARTICLES } from '../data';
 
+import sustainableHero from '../assets/images/sustainable_hero_1783406154435.jpg';
+import timberConstructionSlide from '../assets/images/timber_construction_slide_1783417454870.jpg';
+import infrastructurePourSlide from '../assets/images/infrastructure_pour_slide_1783417470883.jpg';
+import ecoInfrastructure from '../assets/images/eco_infrastructure_1783406195289.jpg';
+
 const HERO_SLIDES = [
   {
-    image: '/src/assets/images/sustainable_hero_1783406154435.jpg',
+    image: sustainableHero,
     tag: 'Shape a Net-Zero Future',
     title: 'We Build for a Carbon-Neutral Tomorrow.',
     description: 'Skanska is a premier sustainable developer and general contractor. We combine structural timber, low-carbon geopolymer cements, and smart energy systems to engineer resilient structures.',
   },
   {
-    image: '/src/assets/images/timber_construction_slide_1783417454870.jpg',
+    image: timberConstructionSlide,
     tag: 'Mass Timber Architecture',
     title: 'Engineered Wood Structural Slabs.',
     description: 'Expanding the boundaries of heavy timber engineering to construct resilient, carbon-negative communities and commercial structures across North America.',
   },
   {
-    image: '/src/assets/images/infrastructure_pour_slide_1783417470883.jpg',
+    image: infrastructurePourSlide,
     tag: 'Low-Carbon Formulations',
     title: 'Rewriting the Chemical Recipe of Concrete.',
     description: 'Substituting traditional clinker with Supplementary Cementitious Materials (SCMs) and volcanic pozzolans to cut concrete embodied footprint by up to 60%.',
   },
   {
-    image: '/src/assets/images/eco_infrastructure_1783406195289.jpg',
+    image: ecoInfrastructure,
     tag: 'Smart Logistics & Heavy Machinery',
     title: 'Sustainable Infrastructure & Fleet.',
     description: 'Transitioning to 100% electrified heavy machinery and low-impact material supply loops on active developments to maximize emission reductions.',
   }
 ];
+
 
 interface HomeViewProps {
   setCurrentPage: (page: string) => void;

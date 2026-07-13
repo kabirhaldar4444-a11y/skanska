@@ -5,6 +5,11 @@
 
 import { Project, SustainabilityPillar, Job, Article, TeamMember, Office } from './types';
 
+import sustainableHero from './assets/images/sustainable_hero_1783406154435.jpg';
+import massTimberProject from './assets/images/mass_timber_project_1783406176067.jpg';
+import ecoInfrastructure from './assets/images/eco_infrastructure_1783406195289.jpg';
+import greenEngineer from './assets/images/green_engineer_1783406218990.jpg';
+
 export const PROJECTS: Project[] = [
   {
     id: 'helix-tower',
@@ -15,7 +20,7 @@ export const PROJECTS: Project[] = [
     location: 'Seattle, WA',
     status: 'Completed',
     completionYear: 2025,
-    image: '/src/assets/images/sustainable_hero_1783406154435.jpg',
+    image: sustainableHero,
     greenMetrics: {
       leedRating: 'Platinum (Certified)',
       carbonReduction: '48% CO2 emission savings vs typical buildings',
@@ -33,7 +38,7 @@ export const PROJECTS: Project[] = [
     location: 'Portland, OR',
     status: 'Completed',
     completionYear: 2024,
-    image: '/src/assets/images/mass_timber_project_1783406176067.jpg',
+    image: massTimberProject,
     greenMetrics: {
       leedRating: 'Platinum (Certified)',
       carbonReduction: 'Avoided 6,200 MT of CO2 during construction',
@@ -51,7 +56,7 @@ export const PROJECTS: Project[] = [
     location: 'San Jose, CA',
     status: 'Under Construction',
     completionYear: 2027,
-    image: '/src/assets/images/eco_infrastructure_1783406195289.jpg',
+    image: ecoInfrastructure,
     greenMetrics: {
       leedRating: 'Targeting Platinum',
       carbonReduction: 'Near Net-Zero operations footprint',
@@ -246,7 +251,7 @@ Because timber columns and slabs are pre-drilled and cut to millimeter precision
 - Truck traffic to and from the site.
 
 As urban centers continue to expand, Skanska is committed to expanding the limits of heavy timber engineering to construct resilient, carbon-negative communities.`,
-    image: '/src/assets/images/mass_timber_project_1783406176067.jpg',
+    image: massTimberProject,
     author: {
       name: 'Elena Rostova',
       role: 'Director of Materials Engineering'
@@ -273,7 +278,7 @@ We are piloting carbon-mineralization technologies that inject recycled carbon d
 In 2025, we diverted over 100,000 tons of demolition concrete from landfill, processing it into recycled concrete aggregate (RCA). RCA is now utilized as base material under major highways and transit hubs, reducing mining operations and logistics emissions.
 
 Our transit development at **Evergreen Transit Center** represents our largest carbon-mineralization installation, setting a new benchmark for low-carbon infrastructure in California.`,
-    image: '/src/assets/images/eco_infrastructure_1783406195289.jpg',
+    image: ecoInfrastructure,
     author: {
       name: 'Marcus Vance',
       role: 'Principal Concrete Technologist'
@@ -297,7 +302,7 @@ Our **Helix Tower** project in Seattle utilizes customized semi-transparent BIPV
 A smart facade is more than just electrical engineering. Dynamic external shading panels respond automatically to the sun’s trajectory, optimizing daylight while preventing solar glare and heat load. Additionally, the vertical gardens engineered on Helix Tower's western facade filter storm runoff and provide natural evaporative cooling, creating a microclimate that reduces mechanical cooling requirements.
 
 By thinking of buildings as active living trees rather than static steel boxes, we can create vertical cities that generate, conserve, and cleanse their local environments.`,
-    image: '/src/assets/images/sustainable_hero_1783406154435.jpg',
+    image: sustainableHero,
     author: {
       name: 'Sophia Lindqvist',
       role: 'Chief Innovation Officer'
@@ -318,7 +323,7 @@ export const TEAM: TeamMember[] = [
     name: 'Dr. Sarah Jenkins',
     role: 'Chief Sustainability Officer',
     bio: 'A leading researcher in sustainable architecture and LEED Fellow, Sarah holds a Ph.D. in Environmental Science and leads our industry-recognized carbon-accounting department, ensuring strict compliance with ESG principles.',
-    image: '/src/assets/images/green_engineer_1783406218990.jpg'
+    image: greenEngineer
   },
   {
     id: 'robert-chen',
