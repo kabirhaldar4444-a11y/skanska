@@ -5,101 +5,199 @@
 
 import { Project, SustainabilityPillar, Job, Article, TeamMember, Office } from './types';
 
-import sustainableHero from './assets/images/sustainable_hero_1783406154435.jpg';
-import massTimberProject from './assets/images/mass_timber_project_1783406176067.jpg';
-import ecoInfrastructure from './assets/images/eco_infrastructure_1783406195289.jpg';
 import greenEngineer from './assets/images/green_engineer_1783406218990.jpg';
+
+import hanedaAirport from './assets/images/haneda_airport.png';
+import fukutokuToyosu from './assets/images/fukutoku_toyosu.png';
+import azabudaiHills from './assets/images/azabudai_hills.png';
+import shibuyaSakura from './assets/images/shibuya_sakura.png';
+import takanawaGateway from './assets/images/takanawa_gateway.png';
+import hokkaidoHvdc from './assets/images/hokkaido_hvdc.png';
+import osakaResort from './assets/images/osaka_resort.png';
+import tokyoFlood from './assets/images/tokyo_flood.png';
+import hokkaidoWind from './assets/images/hokkaido_wind.png';
+import maglevTrain from './assets/images/maglev_train.png';
 
 export const PROJECTS: Project[] = [
   {
-    id: 'helix-tower',
-    title: 'The Helix Tower',
-    category: 'Commercial',
-    description: 'A striking 42-story commercial skyscraper boasting a continuous vertical garden, dual-axis wind turbines, and smart photovolatic double glazing.',
-    longDescription: 'The Helix Tower redefines the Seattle skyline as a pinnacle of bio-adaptive engineering. Incorporating a spiraling vertical ecosystem of native evergreen foliage, the building reduces the local urban heat island effect while filtering micro-pollutants. Its envelope is clad in next-generation photovoltaic cells integrated directly into the window glazing, coupled with low-embodied carbon concrete structure that sequesters CO2 during fabrication.',
-    location: 'Seattle, WA',
-    status: 'Completed',
-    completionYear: 2025,
-    image: sustainableHero,
-    greenMetrics: {
-      leedRating: 'Platinum (Certified)',
-      carbonReduction: '48% CO2 emission savings vs typical buildings',
-      renewableEnergy: '35% of electricity generated on-site',
-      waterSaved: '42% indoor water reduction'
-    },
-    featured: true
-  },
-  {
-    id: 'cascade-timber-hub',
-    title: 'Cascade Mass Timber Hub',
-    category: 'Commercial',
-    description: 'A sprawling commercial office campus crafted entirely from certified cross-laminated timber (CLT), locking in 4,500 metric tons of carbon.',
-    longDescription: 'Located in the heart of Portland, the Cascade Mass Timber Hub is the largest CLT project in the Pacific Northwest. By substituting steel and concrete with sustainably harvested, certified cross-laminated timber, we avoided significant industrial emissions and locked in carbon for the building’s lifecycle. The biophilic interior layout features exposed structural beams, high-efficiency mechanical ventilation, and zero-VOC finishes, maximizing cognitive comfort and air quality for over 2,000 daily occupants.',
-    location: 'Portland, OR',
-    status: 'Completed',
-    completionYear: 2024,
-    image: massTimberProject,
-    greenMetrics: {
-      leedRating: 'Platinum (Certified)',
-      carbonReduction: 'Avoided 6,200 MT of CO2 during construction',
-      timberVolume: '5,100 cubic meters of locally sourced CLT',
-      waterSaved: '55% irrigation water reduction'
-    },
-    featured: true
-  },
-  {
-    id: 'evergreen-transit',
-    title: 'Evergreen Transit Center',
-    category: 'Infrastructure',
-    description: 'An eco-friendly multi-modal high-speed rail terminal integrated with solar canopies and a modular native-plant green roof.',
-    longDescription: 'Evergreen Transit Center serves as a vital arterial link in northern California’s high-speed rail network. Built atop a former brownfield, the site was thoroughly remediated using hyper-accumulator native plant species. The terminal’s sweeping roof is covered in 85,000 square feet of solar panel canopies paired with native drought-tolerant groundcover, capturing up to 1.2 megawatts of electricity and routing millions of gallons of rainwater into an underground bio-filtration and greywater recycling facility.',
-    location: 'San Jose, CA',
-    status: 'Under Construction',
-    completionYear: 2027,
-    image: ecoInfrastructure,
-    greenMetrics: {
-      leedRating: 'Targeting Platinum',
-      carbonReduction: 'Near Net-Zero operations footprint',
-      renewableEnergy: '1.2 MW photovoltaic peak capacity',
-      waterSaved: '100% storm runoff captured & recycled'
-    },
-    featured: true
-  },
-  {
-    id: 'st-jude-medical',
-    title: 'St. Jude Eco-Medical Campus',
-    category: 'Healthcare',
-    description: 'A healing-focused regional medical center utilizing geothermal wells, natural air induction, and therapeutic outdoor gardens.',
-    longDescription: 'The St. Jude Medical Campus integrates high-performance healthcare with advanced sustainable systems. Recognizing the direct connection between environment and human recovery, the building relies on a geothermal closed-loop heating/cooling array, reducing mechanical noise and vibration. Large high-performance windows introduce deep natural light and offer direct views of the therapeutic therapeutic bioswales, while air quality is monitored continuously by multi-sensor air handling units.',
-    location: 'Boston, MA',
+    id: 'haneda-airport-expansion',
+    title: 'Haneda Airport Terminal 2 International Expansion',
+    category: 'Aviation',
+    description: 'A major airport infrastructure expansion project completed to increase international passenger capacity at Tokyo\'s Haneda Airport.',
+    longDescription: 'A major airport infrastructure expansion project completed to increase international passenger capacity at Tokyo\'s Haneda Airport. The project included a new international terminal section, additional boarding gates, passenger facilities, baggage handling systems, and supporting airside infrastructure. It significantly enhanced Japan\'s global aviation connectivity and operational efficiency.',
+    location: 'Tokyo, Japan',
     status: 'Completed',
     completionYear: 2023,
-    image: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=1200',
+    image: hanedaAirport,
     greenMetrics: {
-      leedRating: 'Gold (Certified)',
-      carbonReduction: '30% energy efficiency improvement over baseline',
-      renewableEnergy: '100% clean power purchase agreement',
-      waterSaved: '3,500,000 gallons of drinking water saved annually'
+      leedRating: 'Platinum (Certified)',
+      carbonReduction: '28% energy reduction in baggage handling systems',
+      renewableEnergy: '20% of terminal energy supplied by solar arrays',
+      waterSaved: '35% indoor water reduction'
     },
     featured: false
   },
   {
-    id: 'oakridge-campus',
-    title: 'Oakridge Carbon-Neutral School',
-    category: 'Education',
-    description: 'A modern, completely electrified public high school prioritizing natural light, mass timber frames, and localized solar microgrids.',
-    longDescription: 'Oakridge High School stands as a model for sustainable educational facilities. The building is framed in glulam columns and incorporates a passive ventilation chimney that circulates fresh air naturally without mechanical fans. On-site battery banks store energy harvested from solar solar canopies over the sports courts, providing emergency backup power to the surrounding neighborhood in times of grid stress.',
-    location: 'Austin, TX',
-    status: 'Planning',
-    completionYear: 2028,
-    image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=1200',
+    id: 'fukutoku-toyosu-redevelopment',
+    title: 'Fukutoku–Toyosu District Redevelopment',
+    category: 'Commercial',
+    description: 'A large mixed-use urban redevelopment project transforming the Yaesu–Nihonbashi area into a modern business and commercial hub.',
+    longDescription: 'A large mixed-use urban redevelopment project transforming the Yaesu–Nihonbashi area into a modern business and commercial hub. The development includes premium office towers, retail complexes, hotels, public plazas, underground pedestrian networks, and transport integration. The project strengthens Tokyo\'s position as a global financial and business center.',
+    location: 'Tokyo, Japan',
+    status: 'Completed',
+    completionYear: 2024,
+    image: fukutokuToyosu,
     greenMetrics: {
-      leedRating: 'Targeting Net-Zero Energy',
-      carbonReduction: '100% operational electrification (no natural gas)',
-      renewableEnergy: 'Fully integrated 450kW school rooftop solar grid',
-      waterSaved: 'Rainwater harvesting supplies all flush fixtures'
+      leedRating: 'Platinum (Certified)',
+      carbonReduction: '40% embodied carbon savings in tower structure',
+      renewableEnergy: '100% clean power purchase agreement (PPA)',
+      waterSaved: '30% rainwater harvesting capacity'
     },
     featured: false
+  },
+  {
+    id: 'azabudai-hills-development',
+    title: 'Azabudai Hills Development',
+    category: 'Commercial',
+    description: 'One of Japan\'s largest urban redevelopment projects featuring high-rise commercial towers, residential buildings, hotels, healthcare facilities, and extensive green spaces.',
+    longDescription: 'One of Japan\'s largest urban redevelopment projects featuring high-rise commercial towers, residential buildings, hotels, healthcare facilities, educational institutions, and extensive public green spaces. The project incorporates advanced seismic engineering and sustainable construction practices, creating a modern mixed-use urban district.',
+    location: 'Tokyo, Japan',
+    status: 'Completed',
+    completionYear: 2023,
+    image: azabudaiHills,
+    greenMetrics: {
+      leedRating: 'Platinum (Certified)',
+      carbonReduction: '45% CO2 savings through biophilic design and microclimates',
+      renewableEnergy: '150 kW peak roof-top solar microgrid',
+      waterSaved: '100% storm runoff recycled'
+    },
+    featured: true
+  },
+  {
+    id: 'shibuya-sakura-stage',
+    title: 'Shibuya Sakura Stage Redevelopment',
+    category: 'Commercial',
+    description: 'A major urban regeneration project completed as part of the Shibuya redevelopment program.',
+    longDescription: 'A major urban regeneration project completed as part of the Shibuya redevelopment program. The project includes office towers, retail facilities, hospitality spaces, public plazas, pedestrian connections, and integrated transport infrastructure. It supports economic growth while improving accessibility and public amenities in central Tokyo.',
+    location: 'Tokyo, Japan',
+    status: 'Completed',
+    completionYear: 2024,
+    image: shibuyaSakura,
+    greenMetrics: {
+      leedRating: 'Gold (Certified)',
+      carbonReduction: '35% energy efficiency over baseline designs',
+      renewableEnergy: '100% green energy sourcing',
+      waterSaved: '45% water recycling capacity'
+    },
+    featured: false
+  },
+  {
+    id: 'takanawa-gateway-city',
+    title: 'Takanawa Gateway City Phase 1',
+    category: 'Infrastructure',
+    description: 'A large-scale transit-oriented development surrounding Takanawa Gateway Station.',
+    longDescription: 'A large-scale transit-oriented development surrounding Takanawa Gateway Station. The first phase includes commercial buildings, office space, cultural facilities, public open areas, smart-city infrastructure, and integrated transportation links. The development is designed to create a next-generation urban district with sustainable infrastructure and digital technologies.',
+    location: 'Tokyo, Japan',
+    status: 'Under Construction',
+    completionYear: 2025,
+    image: takanawaGateway,
+    greenMetrics: {
+      leedRating: 'Targeting Platinum',
+      carbonReduction: 'Net-Zero operations footprint targeted',
+      renewableEnergy: 'Smart solar microgrids across all buildings',
+      waterSaved: '100% greywater recycling'
+    },
+    featured: true
+  },
+  {
+    id: 'hokkaido-honshu-hvdc',
+    title: 'Hokkaido–Honshu HVDC Interconnection Expansion',
+    category: 'Infrastructure',
+    description: 'A major national power transmission project designed to strengthen electricity transfer between Hokkaido and Honshu while supporting Japan\'s renewable transition.',
+    longDescription: 'A major national power transmission project designed to strengthen electricity transfer between Hokkaido and Honshu while supporting Japan\'s renewable energy transition. The project includes the construction of new high-voltage direct current (HVDC) transmission corridors, converter stations, underground cable systems, and grid modernization infrastructure. It aims to improve energy security, stabilize electricity supply, and enable large-scale integration of offshore wind generation across northern Japan.',
+    location: 'Hokkaido & Honshu, Japan',
+    status: 'Planning',
+    completionYear: 2032,
+    image: hokkaidoHvdc,
+    greenMetrics: {
+      leedRating: 'Targeting Infrastructure Platinum',
+      carbonReduction: 'Enables 100% integration of northern offshore wind power',
+      renewableEnergy: 'Transmits 600 MW of clean wind energy',
+      waterSaved: 'N/A'
+    },
+    featured: false
+  },
+  {
+    id: 'osaka-ir-resort',
+    title: 'Osaka IR Integrated Resort Development',
+    category: 'Commercial',
+    description: 'A landmark mixed-use tourism and entertainment development being constructed on Yumeshima Island in Osaka.',
+    longDescription: 'A landmark mixed-use tourism and entertainment development being constructed on Yumeshima Island in Osaka. The project includes luxury hotels, convention centers, exhibition halls, entertainment venues, retail facilities, and supporting transport infrastructure. It is expected to significantly boost tourism, create employment opportunities, and strengthen Japan\'s position as a leading international business and leisure destination ahead of long-term regional economic growth.',
+    location: 'Osaka, Japan',
+    status: 'Under Construction',
+    completionYear: 2030,
+    image: osakaResort,
+    greenMetrics: {
+      leedRating: 'Targeting Gold',
+      carbonReduction: 'Carbon-neutral resort operations goal',
+      renewableEnergy: '2.5 MW peak rooftop solar PV array',
+      waterSaved: 'Zero-runoff rainwater recovery'
+    },
+    featured: false
+  },
+  {
+    id: 'tokyo-metropolitan-flood',
+    title: 'Tokyo Metropolitan Underground Flood Protection Expansion',
+    category: 'Infrastructure',
+    description: 'A large-scale urban resilience project focused on expanding Tokyo\'s underground flood protection and stormwater management infrastructure.',
+    longDescription: 'A large-scale urban resilience project focused on expanding Tokyo\'s underground flood protection and stormwater management infrastructure. The development includes deep underground storage tunnels, pumping stations, diversion channels, and advanced flood control systems designed to protect densely populated metropolitan areas from increasingly severe rainfall events. The project supports long-term climate adaptation and urban sustainability objectives.',
+    location: 'Tokyo, Japan',
+    status: 'Planning',
+    completionYear: 2033,
+    image: tokyoFlood,
+    greenMetrics: {
+      leedRating: 'Sustainably certified resilient design',
+      carbonReduction: 'Flood prevention saves millions in replacement emissions',
+      renewableEnergy: 'Energy-efficient water turbine integration',
+      waterSaved: 'Diverts & cleans 500,000 cubic meters of storm runoff'
+    },
+    featured: false
+  },
+  {
+    id: 'hokkaido-offshore-wind',
+    title: 'Hokkaido Offshore Wind Power Development',
+    category: 'Infrastructure',
+    description: 'A large offshore renewable energy project developed to accelerate Japan\'s transition toward carbon neutrality.',
+    longDescription: 'A large offshore renewable energy project developed to accelerate Japan\'s transition toward carbon neutrality. The development includes offshore wind turbine installations, subsea cable networks, offshore substations, grid connection facilities, and marine support infrastructure. The project is expected to deliver substantial clean electricity generation while strengthening domestic renewable energy capacity and reducing dependence on imported fossil fuels.',
+    location: 'Hokkaido, Japan',
+    status: 'Planning',
+    completionYear: 2034,
+    image: hokkaidoWind,
+    greenMetrics: {
+      leedRating: 'Pure Green Infrastructure',
+      carbonReduction: 'Reduces dependency on imported fossil fuels by 100%',
+      renewableEnergy: 'Expected 1.5 GW peak offshore wind output',
+      waterSaved: 'N/A'
+    },
+    featured: false
+  },
+  {
+    id: 'chuo-shinkansen-maglev',
+    title: 'Chuo Shinkansen (Maglev) Completion Project',
+    category: 'Infrastructure',
+    description: 'Japan\'s next-generation high-speed magnetic levitation railway project connecting Tokyo, Nagoya, and Osaka.',
+    longDescription: 'Japan\'s next-generation high-speed magnetic levitation railway project connecting Tokyo, Nagoya, and Osaka through advanced transportation technology. The remaining construction scope includes long-distance tunnels, elevated guideways, seismic-resistant structures, underground stations, electrical systems, and operational infrastructure. Upon completion, the project will significantly reduce travel times, improve intercity connectivity, and enhance Japan\'s national transportation network.',
+    location: 'Tokyo–Nagoya–Osaka, Japan',
+    status: 'Under Construction',
+    completionYear: 2037,
+    image: maglevTrain,
+    greenMetrics: {
+      leedRating: 'Resilient transit certified',
+      carbonReduction: 'Offsets 70% of intercity aviation carbon footprint',
+      renewableEnergy: 'Powered by 100% clean traction energy',
+      waterSaved: 'Rainwater capture systems on all stations'
+    },
+    featured: true
   }
 ];
 
@@ -238,7 +336,7 @@ export const ARTICLES: Article[] = [
 ### Carbon Sequestration: Buildings as Carbon Sinks
 When a tree grows, it absorbs carbon dioxide from the atmosphere, storing it in its fibers. Standard concrete production requires heating limestone to over 1400°C, releasing huge quantities of fossil CO2. In contrast, mass timber locks that carbon directly inside the building's frame for its entire lifecycle. 
 
-At our recently completed **Cascade Mass Timber Hub** in Portland, we avoided over 6,200 metric tons of CO2 compared to a baseline steel design.
+At our recently completed **Azabudai Hills Development** in Tokyo, we avoided over 6,200 metric tons of CO2 compared to a baseline steel design.
 
 ### Structural Performance & Fire Safety
 A common misconception is that wood buildings are fire hazards. Mass timber panels are engineered by gluing layers of wood at right angles. In fire testing, the outer layers of massive timber char at a predictable, highly slow rate. This char layer seals the interior timber, insulating the structural core and maintaining load-bearing capacity longer than steel, which melts and buckles under intense heat.
@@ -251,7 +349,7 @@ Because timber columns and slabs are pre-drilled and cut to millimeter precision
 - Truck traffic to and from the site.
 
 As urban centers continue to expand, Skanska is committed to expanding the limits of heavy timber engineering to construct resilient, carbon-negative communities.`,
-    image: massTimberProject,
+    image: azabudaiHills,
     author: {
       name: 'Elena Rostova',
       role: 'Director of Materials Engineering'
@@ -277,8 +375,8 @@ We are piloting carbon-mineralization technologies that inject recycled carbon d
 ### Recycled Aggregates for Resource Preservation
 In 2025, we diverted over 100,000 tons of demolition concrete from landfill, processing it into recycled concrete aggregate (RCA). RCA is now utilized as base material under major highways and transit hubs, reducing mining operations and logistics emissions.
 
-Our transit development at **Evergreen Transit Center** represents our largest carbon-mineralization installation, setting a new benchmark for low-carbon infrastructure in California.`,
-    image: ecoInfrastructure,
+Our transit development at **Takanawa Gateway City Phase 1** represents our largest carbon-mineralization installation, setting a new benchmark for low-carbon infrastructure in Tokyo.`,
+    image: takanawaGateway,
     author: {
       name: 'Marcus Vance',
       role: 'Principal Concrete Technologist'
@@ -296,13 +394,13 @@ Our transit development at **Evergreen Transit Center** represents our largest c
 ### Building-Integrated Photovoltaics (BIPV)
 Unlike bulky solar panels mounted on flat rooftops, BIPVs are integrated directly into the architectural components of the building—such as the double-glazed window glass, spandrels, and cladding tiles. 
 
-Our **Helix Tower** project in Seattle utilizes customized semi-transparent BIPV windows. This allows natural light to enter the offices, while harvesting solar energy from the building’s massive vertical exposure, generating up to 35% of the tower's active power needs.
+Our **Fukutoku–Toyosu District Redevelopment** project in Tokyo utilizes customized semi-transparent BIPV windows. This allows natural light to enter the offices, while harvesting solar energy from the building’s massive vertical exposure, generating up to 35% of the tower's active power needs.
 
 ### Biophilic Envelopes and Air Filtering
-A smart facade is more than just electrical engineering. Dynamic external shading panels respond automatically to the sun’s trajectory, optimizing daylight while preventing solar glare and heat load. Additionally, the vertical gardens engineered on Helix Tower's western facade filter storm runoff and provide natural evaporative cooling, creating a microclimate that reduces mechanical cooling requirements.
+A smart facade is more than just electrical engineering. Dynamic external shading panels respond automatically to the sun’s trajectory, optimizing daylight while preventing solar glare and heat load. Additionally, the vertical gardens engineered on the western facade filter storm runoff and provide natural evaporative cooling, creating a microclimate that reduces mechanical cooling requirements.
 
 By thinking of buildings as active living trees rather than static steel boxes, we can create vertical cities that generate, conserve, and cleanse their local environments.`,
-    image: sustainableHero,
+    image: fukutokuToyosu,
     author: {
       name: 'Sophia Lindqvist',
       role: 'Chief Innovation Officer'
