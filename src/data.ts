@@ -10,10 +10,26 @@ import greenEngineer from './assets/images/green_engineer_1783406218990.jpg';
 import fukutokuToyosu from './assets/images/fukutoku_toyosu.png';
 import azabudaiHills from './assets/images/azabudai_hills.png';
 import takanawaGateway from './assets/images/takanawa_gateway.png';
-import hokkaidoWind from './assets/images/hokkaido_wind.png';
-import maglevTrain from './assets/images/maglev_train.png';
-import mumbaiMetro from './assets/images/mumbai_metro.png';
-import kochiMetro from './assets/images/kochi_metro.png';
+
+import atkinsHighway from './assets/images/Projectimages/AtkinsRéalis (formerly Atkins) Highway design and consultancy.png';
+import chennaiAlstom from './assets/images/Projectimages/Chennai Metro Phase II Alstom Metro trains.png';
+import chennaiTypsa from './assets/images/Projectimages/Chennai Metro Phase II TYPSA Design consultancy.png';
+import dfcElectrification from './assets/images/Projectimages/Dedicated Freight Corridor Siemens Railway electrification.png';
+import delhiMeerutSignalling from './assets/images/Projectimages/Delhi–Meerut RRTS Siemens Mobility Signalling and telecommunications.png';
+import doppelmayrRopeway from './assets/images/Projectimages/Doppelmayr Ropeway and cable transport systems.png';
+import janDeNulDredging from './assets/images/Projectimages/Jan De Nul Dredging and marine infrastructure.png';
+import kochiAlstomSignalling from './assets/images/Projectimages/Kochi Metro Alstom Signalling and rolling stock.png';
+import mottMacdonaldConsultancy from './assets/images/Projectimages/Mott MacDonald Engineering consultancy.png';
+import gizSmartCity from './assets/images/Projectimages/Multiple Smart City Projects GIZ Urban infrastructure and sustainable.png';
+import mumbaiAbbElectrification from './assets/images/Projectimages/Mumbai Metro ABB Power distribution and electrification.png';
+import mumbaiAlstomRollingStock from './assets/images/Projectimages/Mumbai Metro Line 3 – Rolling Stock, Signalling & Communication Systems.png';
+import mumbaiSiemensElectrification from './assets/images/Projectimages/Mumbai Metro Siemens Electrification and automation systems.png';
+import atalSetuFincantieri from './assets/images/Projectimages/Mumbai Trans Harbour Link (Atal Setu) Fincantieri Infrastructure (consultancytechnology support on packages) Engineering support.png';
+import bulletTrainTypsa from './assets/images/Projectimages/Mumbai–Ahmedabad High-Speed Rail TYPSA Detailed engineering and design consultancy.png';
+import royalHaskoningPortPlanning from './assets/images/Projectimages/Royal HaskoningDHV Port master planning.png';
+import smartGridEricsson from './assets/images/Projectimages/Smart Grid Projects Ericsson Digital communication infrastructure.png';
+import waterwaysHaskoning from './assets/images/Projectimages/Waterways Royal HaskoningDHV Port and water engineering consultancy.png';
+import windOrsted from './assets/images/Projectimages/Wind Projects (Tamil Nadu & Gujarat) Ørsted Offshore wind development.png';
 
 export const PROJECTS: Project[] = [
   {
@@ -25,7 +41,7 @@ export const PROJECTS: Project[] = [
     location: 'Mumbai, India',
     status: 'Under Construction',
     completionYear: 2026,
-    image: mumbaiMetro,
+    image: mumbaiAlstomRollingStock,
     greenMetrics: {
       leedRating: 'Targeting Platinum',
       carbonReduction: 'Reduces daily urban vehicle emissions by 30%',
@@ -43,7 +59,7 @@ export const PROJECTS: Project[] = [
     location: 'Kochi, India',
     status: 'Completed',
     completionYear: 2023,
-    image: kochiMetro,
+    image: kochiAlstomSignalling,
     greenMetrics: {
       leedRating: 'Platinum (Certified)',
       carbonReduction: 'Offsets 15,000 tons of CO2 annually',
@@ -61,7 +77,7 @@ export const PROJECTS: Project[] = [
     location: 'Chennai, India',
     status: 'Under Construction',
     completionYear: 2026,
-    image: kochiMetro,
+    image: chennaiAlstom,
     greenMetrics: {
       leedRating: 'Targeting Gold',
       carbonReduction: '20% energy savings through lightweight train bodies',
@@ -78,7 +94,7 @@ export const PROJECTS: Project[] = [
     location: 'Delhi–Meerut, India',
     status: 'Under Construction',
     completionYear: 2025,
-    image: maglevTrain,
+    image: delhiMeerutSignalling,
     greenMetrics: {
       leedRating: 'Targeting Platinum',
       carbonReduction: 'Shifts thousands of commuters from highway to low-carbon rail',
@@ -95,7 +111,7 @@ export const PROJECTS: Project[] = [
     location: 'Mumbai, India',
     status: 'Under Construction',
     completionYear: 2026,
-    image: mumbaiMetro,
+    image: mumbaiSiemensElectrification,
     greenMetrics: {
       leedRating: 'Targeting Gold',
       carbonReduction: 'High-efficiency power lines reduce transmission loss by 15%'
@@ -111,7 +127,7 @@ export const PROJECTS: Project[] = [
     location: 'Multiple States, India',
     status: 'Under Construction',
     completionYear: 2027,
-    image: 'https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&q=80&w=1200',
+    image: dfcElectrification,
     greenMetrics: {
       leedRating: 'Targeting Platinum',
       carbonReduction: 'Reduces freight carbon footprint by 50% vs road transport'
@@ -127,7 +143,7 @@ export const PROJECTS: Project[] = [
     location: 'Various Cities, India',
     status: 'Under Construction',
     completionYear: 2026,
-    image: 'https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&q=80&w=1200',
+    image: gizSmartCity,
     greenMetrics: {
       leedRating: 'Targeting Gold',
       carbonReduction: 'Supports local municipal carbon mitigation plans'
@@ -143,7 +159,7 @@ export const PROJECTS: Project[] = [
     location: 'Maharashtra & Gujarat, India',
     status: 'Under Construction',
     completionYear: 2028,
-    image: maglevTrain,
+    image: bulletTrainTypsa,
     greenMetrics: {
       leedRating: 'Targeting Platinum',
       carbonReduction: 'Saves millions of travel hours and commercial aviation emissions'
@@ -159,7 +175,7 @@ export const PROJECTS: Project[] = [
     location: 'Chennai, India',
     status: 'Under Construction',
     completionYear: 2026,
-    image: kochiMetro,
+    image: chennaiTypsa,
     greenMetrics: {
       leedRating: 'Targeting Gold'
     },
@@ -174,7 +190,7 @@ export const PROJECTS: Project[] = [
     location: 'Mumbai, India',
     status: 'Completed',
     completionYear: 2024,
-    image: 'https://images.unsplash.com/photo-1545624908-160ab15926ec?auto=format&fit=crop&q=80&w=1200',
+    image: atalSetuFincantieri,
     greenMetrics: {
       leedRating: 'Certified Resilient Infrastructure',
       carbonReduction: 'Saves 25,000 liters of fuel daily by streamlining traffic'
@@ -190,7 +206,7 @@ export const PROJECTS: Project[] = [
     location: 'Mumbai, India',
     status: 'Under Construction',
     completionYear: 2026,
-    image: mumbaiMetro,
+    image: mumbaiAbbElectrification,
     greenMetrics: {
       leedRating: 'Targeting Gold'
     },
@@ -205,7 +221,7 @@ export const PROJECTS: Project[] = [
     location: 'Multiple States, India',
     status: 'Under Construction',
     completionYear: 2027,
-    image: 'https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&q=80&w=1200',
+    image: smartGridEricsson,
     greenMetrics: {
       leedRating: 'Targeting Smart Grid Certification',
       carbonReduction: 'Prevents electricity theft and wastes by up to 20%'
@@ -221,7 +237,7 @@ export const PROJECTS: Project[] = [
     location: 'Tamil Nadu & Gujarat, India',
     status: 'Planning',
     completionYear: 2029,
-    image: hokkaidoWind,
+    image: windOrsted,
     greenMetrics: {
       leedRating: 'Targeting Green Energy Gold',
       carbonReduction: 'Expected to displace 5 million tons of coal power annually',
@@ -238,7 +254,7 @@ export const PROJECTS: Project[] = [
     location: 'Ganges & Brahmaputra Rivers, India',
     status: 'Under Construction',
     completionYear: 2027,
-    image: 'https://images.unsplash.com/photo-1505705694340-019e1e335916?auto=format&fit=crop&q=80&w=1200',
+    image: waterwaysHaskoning,
     greenMetrics: {
       leedRating: 'Sustainably Certified Waterway'
     },
@@ -253,7 +269,7 @@ export const PROJECTS: Project[] = [
     location: 'Chennai & Visakhapatnam, India',
     status: 'Under Construction',
     completionYear: 2027,
-    image: 'https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&q=80&w=1200',
+    image: royalHaskoningPortPlanning,
     greenMetrics: {
       leedRating: 'Targeting Green Port Certification'
     },
@@ -268,7 +284,7 @@ export const PROJECTS: Project[] = [
     location: 'Mumbai, India',
     status: 'Under Construction',
     completionYear: 2026,
-    image: mumbaiMetro,
+    image: mottMacdonaldConsultancy,
     greenMetrics: {
       leedRating: 'Targeting Gold'
     },
@@ -283,7 +299,7 @@ export const PROJECTS: Project[] = [
     location: 'Multiple States, India',
     status: 'Under Construction',
     completionYear: 2026,
-    image: 'https://images.unsplash.com/photo-1590486803833-1c5dc8ddd4c8?auto=format&fit=crop&q=80&w=1200',
+    image: atkinsHighway,
     greenMetrics: {
       leedRating: 'Targeting Green Highway Certification'
     },
@@ -298,7 +314,7 @@ export const PROJECTS: Project[] = [
     location: 'Mumbai, India',
     status: 'Completed',
     completionYear: 2024,
-    image: 'https://images.unsplash.com/photo-1520106212299-d99c443e4568?auto=format&fit=crop&q=80&w=1200',
+    image: doppelmayrRopeway,
     greenMetrics: {
       leedRating: 'Platinum (Certified)',
       carbonReduction: 'Eliminates local auto-rickshaw emissions by 100%'
@@ -314,7 +330,7 @@ export const PROJECTS: Project[] = [
     location: 'Various Ports, India',
     status: 'Under Construction',
     completionYear: 2026,
-    image: 'https://images.unsplash.com/photo-1518241353330-0f7941c2d9b5?auto=format&fit=crop&q=80&w=1200',
+    image: janDeNulDredging,
     greenMetrics: {
       leedRating: 'Targeting Green Port Certification'
     },
