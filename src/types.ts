@@ -14,7 +14,7 @@ export interface GreenMetrics {
 export interface Project {
   id: string;
   title: string;
-  category: 'Commercial' | 'Aviation' | 'Infrastructure' | 'Healthcare' | 'Education';
+  category: 'Commercial' | 'Aviation' | 'Infrastructure' | 'Healthcare' | 'Education' | 'Energy Infrastructure';
   description: string;
   longDescription: string;
   location: string;
@@ -23,6 +23,13 @@ export interface Project {
   image: string;
   greenMetrics: GreenMetrics;
   featured: boolean;
+  country: string;
+  sector: string;
+  subSector: string;
+  budget: string;
+  timeline: string;
+  contractor: string;
+  subContractor: string;
 }
 
 export interface SustainabilityPillar {

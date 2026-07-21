@@ -14,7 +14,7 @@ interface ProjectsViewProps {
   setSelectedProjectId: (id: string | null) => void;
 }
 
-type CategoryFilter = 'All' | 'Commercial' | 'Aviation' | 'Infrastructure' | 'Healthcare' | 'Education';
+type CategoryFilter = 'All' | 'Commercial' | 'Aviation' | 'Infrastructure' | 'Healthcare' | 'Education' | 'Energy Infrastructure';
 type StatusFilter = 'All' | 'Completed' | 'Under Construction' | 'Planning';
 
 export default function ProjectsView({
@@ -24,6 +24,7 @@ export default function ProjectsView({
   const [searchQuery, setSearchQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>('All');
   const [activeStatus, setActiveStatus] = useState<StatusFilter>('All');
+  const [activeCountry, setActiveCountry] = useState<string>('All');
   const [inquireFormSubmitted, setInquireFormSubmitted] = useState(false);
   const [inquiryName, setInquiryName] = useState('');
 
@@ -35,16 +36,22 @@ export default function ProjectsView({
     const matchesSearch =
       p.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
       p.location.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      p.description.toLowerCase().includes(searchQuery.toLowerCase());
+      p.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      p.contractor.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      p.subContractor.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      p.subSector.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      p.country.toLowerCase().includes(searchQuery.toLowerCase());
 
     const matchesCategory = activeCategory === 'All' || p.category === activeCategory;
     const matchesStatus = activeStatus === 'All' || p.status === activeStatus;
+    const matchesCountry = activeCountry === 'All' || p.country === activeCountry;
 
-    return matchesSearch && matchesCategory && matchesStatus;
+    return matchesSearch && matchesCategory && matchesStatus && matchesCountry;
   });
 
-  const categories: CategoryFilter[] = ['All', 'Commercial', 'Aviation', 'Infrastructure', 'Healthcare', 'Education'];
+  const categories: CategoryFilter[] = ['All', 'Commercial', 'Aviation', 'Infrastructure', 'Healthcare', 'Education', 'Energy Infrastructure'];
   const statuses: StatusFilter[] = ['All', 'Completed', 'Under Construction', 'Planning'];
+  const countries = ['All', ...Array.from(new Set(PROJECTS.map((p) => p.country)))];
 
   const handleInquireSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -104,21 +111,40 @@ export default function ProjectsView({
             </div>
           </div>
 
-          <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center gap-3">
-            <span className="text-xs font-mono text-slate-500 uppercase tracking-wider mr-1 font-bold">Status:</span>
-            {statuses.map((stat) => (
-              <button
-                key={stat}
-                onClick={() => setActiveStatus(stat)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all border ${
-                  activeStatus === stat
-                    ? 'bg-emerald-50 text-emerald-800 border-emerald-200 shadow-[0_1px_2px_rgba(0,0,0,0.02)]'
-                    : 'bg-transparent text-slate-400 hover:text-slate-700 border-transparent'
-                }`}
-              >
-                {stat}
-              </button>
-            ))}
+          <div className="pt-4 border-t border-slate-100 grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="text-xs font-mono text-slate-500 uppercase tracking-wider mr-1 font-bold">Status:</span>
+              {statuses.map((stat) => (
+                <button
+                  key={stat}
+                  onClick={() => setActiveStatus(stat)}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all border ${
+                    activeStatus === stat
+                      ? 'bg-emerald-55 text-emerald-800 border-emerald-200 shadow-[0_1px_2px_rgba(0,0,0,0.02)]'
+                      : 'bg-transparent text-slate-400 hover:text-slate-700 border-transparent'
+                  }`}
+                >
+                  {stat}
+                </button>
+              ))}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 md:justify-end">
+              <span className="text-xs font-mono text-slate-500 uppercase tracking-wider mr-1 font-bold">Country:</span>
+              {countries.map((c) => (
+                <button
+                  key={c}
+                  onClick={() => setActiveCountry(c)}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all border ${
+                    activeCountry === c
+                      ? 'bg-emerald-55 text-emerald-800 border-emerald-200 shadow-[0_1px_2px_rgba(0,0,0,0.02)]'
+                      : 'bg-transparent text-slate-400 hover:text-slate-700 border-transparent'
+                  }`}
+                >
+                  {c}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
 
@@ -133,6 +159,7 @@ export default function ProjectsView({
                 setSearchQuery('');
                 setActiveCategory('All');
                 setActiveStatus('All');
+                setActiveCountry('All');
               }}
               className="mt-4 px-4 py-2 bg-emerald-600 text-white rounded-lg text-xs font-bold"
             >
@@ -159,7 +186,7 @@ export default function ProjectsView({
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
-                  <div className="absolute top-4 left-4 flex gap-2">
+                  <div className="absolute top-4 left-4 flex gap-2 flex-wrap max-w-[90%]">
                     <span className="px-2.5 py-1 bg-emerald-600 text-white font-mono text-[9px] font-bold uppercase rounded tracking-wider shadow-sm">
                       {project.category}
                     </span>
@@ -181,29 +208,51 @@ export default function ProjectsView({
                       {project.title}
                     </h3>
                   </div>
+                  
                   <div className="flex items-center space-x-2 text-xs text-slate-500 font-mono">
                     <MapPin className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
-                    <span>{project.location}</span>
+                    <span>{project.location} ({project.country})</span>
                   </div>
+
+                  <div className="text-[10px] font-bold text-emerald-750 font-mono uppercase bg-emerald-50 px-2 py-0.5 rounded w-fit tracking-wider">
+                    {project.subSector}
+                  </div>
+
                   <p className="text-sm text-slate-600 leading-relaxed font-sans line-clamp-3">
                     {project.description}
                   </p>
 
-                  <div className="mt-auto pt-5 border-t border-slate-100 grid grid-cols-2 gap-4">
+                  <div className="mt-auto pt-4 border-t border-slate-100 grid grid-cols-2 gap-x-4 gap-y-2">
                     <div>
-                      <span className="block text-[10px] text-slate-400 uppercase tracking-widest font-mono">
-                        LEED Rating
+                      <span className="block text-[9px] text-slate-400 uppercase tracking-widest font-mono font-bold">
+                        Contractor
                       </span>
-                      <span className="block text-xs font-bold text-emerald-700 font-sans">
-                        {project.greenMetrics.leedRating || 'Targeting Gold'}
+                      <span className="block text-xs font-bold text-emerald-800 font-sans truncate">
+                        {project.contractor}
                       </span>
                     </div>
                     <div>
-                      <span className="block text-[10px] text-slate-400 uppercase tracking-widest font-mono">
-                        Completion Year
+                      <span className="block text-[9px] text-slate-400 uppercase tracking-widest font-mono font-bold">
+                        Sub-Contractor
                       </span>
-                      <span className="block text-xs font-semibold text-slate-700 font-sans">
-                        {project.completionYear}
+                      <span className="block text-xs font-semibold text-slate-700 font-sans truncate">
+                        {project.subContractor}
+                      </span>
+                    </div>
+                    <div>
+                      <span className="block text-[9px] text-slate-400 uppercase tracking-widest font-mono font-bold">
+                        Budget
+                      </span>
+                      <span className="block text-xs font-bold text-slate-900 font-sans">
+                        {project.budget}
+                      </span>
+                    </div>
+                    <div>
+                      <span className="block text-[9px] text-slate-400 uppercase tracking-widest font-mono font-bold">
+                        Timeline
+                      </span>
+                      <span className="block text-xs font-semibold text-slate-750 font-sans truncate">
+                        {project.timeline}
                       </span>
                     </div>
                   </div>
@@ -270,12 +319,54 @@ export default function ProjectsView({
                     <div className="flex flex-wrap items-center gap-4 text-xs font-mono text-slate-500 font-semibold">
                       <span className="flex items-center space-x-1.5">
                         <MapPin className="h-3.5 w-3.5 text-emerald-650" />
-                        <span>{selectedProject.location}</span>
+                        <span>{selectedProject.location} ({selectedProject.country})</span>
                       </span>
                       <span className="flex items-center space-x-1.5">
                         <Calendar className="h-3.5 w-3.5 text-emerald-650" />
                         <span>Completion Year: {selectedProject.completionYear}</span>
                       </span>
+                    </div>
+                  </div>
+
+                  {/* Detailed Specifications Grid */}
+                  <div className="space-y-4 pt-4 border-t border-slate-150">
+                    <h3 className="text-sm font-bold text-slate-900 font-mono uppercase tracking-wider flex items-center gap-2">
+                      <FileText className="h-4 w-4 text-emerald-650" />
+                      <span>Project Specifications</span>
+                    </h3>
+                    <div className="grid grid-cols-2 md:grid-cols-3 gap-4 text-xs font-sans bg-slate-50 p-5 rounded-2xl border border-slate-150 shadow-[0_1px_3px_rgba(0,0,0,0.02)]">
+                      <div className="space-y-1">
+                        <span className="block text-[9px] text-slate-450 font-mono uppercase tracking-wider font-bold">Country</span>
+                        <span className="block font-bold text-slate-800">{selectedProject.country}</span>
+                      </div>
+                      <div className="space-y-1">
+                        <span className="block text-[9px] text-slate-450 font-mono uppercase tracking-wider font-bold">Sector</span>
+                        <span className="block font-bold text-slate-800">{selectedProject.sector}</span>
+                      </div>
+                      <div className="space-y-1">
+                        <span className="block text-[9px] text-slate-450 font-mono uppercase tracking-wider font-bold">Sub-Sector</span>
+                        <span className="block font-bold text-slate-800">{selectedProject.subSector}</span>
+                      </div>
+                      <div className="space-y-1">
+                        <span className="block text-[9px] text-slate-450 font-mono uppercase tracking-wider font-bold">Budget</span>
+                        <span className="block font-bold text-emerald-700">{selectedProject.budget}</span>
+                      </div>
+                      <div className="space-y-1">
+                        <span className="block text-[9px] text-slate-450 font-mono uppercase tracking-wider font-bold">Timeline</span>
+                        <span className="block font-bold text-slate-800">{selectedProject.timeline}</span>
+                      </div>
+                      <div className="space-y-1">
+                        <span className="block text-[9px] text-slate-450 font-mono uppercase tracking-wider font-bold">Location</span>
+                        <span className="block font-bold text-slate-800">{selectedProject.location}</span>
+                      </div>
+                      <div className="col-span-2 md:col-span-2 space-y-1">
+                        <span className="block text-[9px] text-slate-450 font-mono uppercase tracking-wider font-bold">Main Contractor</span>
+                        <span className="block font-bold text-slate-800">{selectedProject.contractor}</span>
+                      </div>
+                      <div className="space-y-1">
+                        <span className="block text-[9px] text-slate-450 font-mono uppercase tracking-wider font-bold">Sub-Contractor</span>
+                        <span className="block font-bold text-slate-800">{selectedProject.subContractor}</span>
+                      </div>
                     </div>
                   </div>
 
