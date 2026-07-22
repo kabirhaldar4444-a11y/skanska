@@ -11,6 +11,11 @@ export interface GreenMetrics {
   timberVolume?: string;
 }
 
+export interface ESGMetricItem {
+  category: string;
+  details: string;
+}
+
 export interface Project {
   id: string;
   title: string;
@@ -30,6 +35,23 @@ export interface Project {
   timeline: string;
   contractor: string;
   subContractor: string;
+  projectLength?: string;
+  stations?: string;
+  rollingStock?: string;
+  maxSpeed?: string;
+  dailyRidership?: string;
+  powerSupply?: string;
+  signallingSystem?: string;
+  communicationSystems?: string;
+  accessibility?: string;
+  overview?: string;
+  scopeOfWork?: string[];
+  engineeringChallenges?: string[];
+  ourSolution?: string[];
+  architecturalIntent?: string[];
+  esgMetricsList?: ESGMetricItem[];
+  projectOutcome?: string;
+  projectSpecs?: Record<string, string>;
 }
 
 export interface SustainabilityPillar {
