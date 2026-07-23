@@ -12,6 +12,7 @@ import SustainabilityView from './components/SustainabilityView';
 import CareersView from './components/CareersView';
 import AboutView from './components/AboutView';
 import NewsView from './components/NewsView';
+import IndiaPartnershipsView from './components/IndiaPartnershipsView';
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState<string>('home');
@@ -49,6 +50,9 @@ export default function App() {
             setSelectedArticleId={setSelectedArticleId}
           />
         );
+      case 'india-partnerships':
+      case 'about/india-partnerships':
+        return <IndiaPartnershipsView setCurrentPage={setCurrentPage} />;
       default:
         return (
           <HomeView

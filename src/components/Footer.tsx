@@ -57,6 +57,11 @@ export default function Footer({ setCurrentPage }: FooterProps) {
             </h3>
             <ul className="space-y-2 text-sm">
               <li>
+                <button onClick={() => navigateTo('india-partnerships')} className="hover:text-emerald-750 font-bold text-emerald-700 transition-colors">
+                  India Strategic Partnerships
+                </button>
+              </li>
+              <li>
                 <button onClick={() => navigateTo('projects')} className="hover:text-emerald-750 transition-colors">
                   What We Build (Projects)
                 </button>
@@ -87,20 +92,20 @@ export default function Footer({ setCurrentPage }: FooterProps) {
           {/* Office Contact */}
           <div id="footer-contact-col" className="space-y-4">
             <h3 className="text-slate-900 font-sans font-semibold text-sm uppercase tracking-wider">
-              Seattle Headquarters
+              Global Headquarters
             </h3>
             <ul className="space-y-3 text-sm text-slate-600">
               <li className="flex items-start space-x-2">
                 <MapPin className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
-                <span>1200 Westlake Ave N, Seattle, WA</span>
+                <span>Herrjarva Torg 6, 202 67 Solna, Stockholm, Sweden</span>
               </li>
               <li className="flex items-center space-x-2">
                 <Phone className="h-4 w-4 text-emerald-600 shrink-0" />
-                <span>+1 (206) 555-0190</span>
+                <span>+46 10 448 00 00</span>
               </li>
               <li className="flex items-center space-x-2">
                 <Mail className="h-4 w-4 text-emerald-600 shrink-0" />
-                <span>contact@veridionbuild.com</span>
+                <span>contact@skanska.com</span>
               </li>
             </ul>
           </div>

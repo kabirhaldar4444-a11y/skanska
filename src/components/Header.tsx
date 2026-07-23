@@ -31,6 +31,7 @@ export default function Header({ currentPage, setCurrentPage }: HeaderProps) {
   const navItems = [
     { id: 'home', label: 'Home' },
     { id: 'projects', label: 'Projects' },
+    { id: 'india-partnerships', label: 'India Partnerships' },
     { id: 'sustainability', label: 'Sustainability' },
     { id: 'careers', label: 'Careers' },
     { id: 'about', label: 'About Us' },

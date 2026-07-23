@@ -3,43 +3,15 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Leaf, ArrowRight, ShieldCheck, Cpu, Building2, RefreshCw, Sparkles, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Leaf, ArrowRight, ShieldCheck, Cpu, Building2, RefreshCw, Sparkles, ChevronRight, Zap, Globe, MapPin, Radio, TrainFront } from 'lucide-react';
 import { PROJECTS, ARTICLES } from '../data';
 
-import sustainableHero from '../assets/images/sustainable_hero_1783406154435.jpg';
-import timberConstructionSlide from '../assets/images/timber_construction_slide_1783417454870.jpg';
-import infrastructurePourSlide from '../assets/images/infrastructure_pour_slide_1783417470883.jpg';
-import ecoInfrastructure from '../assets/images/eco_infrastructure_1783406195289.jpg';
-
-const HERO_SLIDES = [
-  {
-    image: sustainableHero,
-    tag: 'Shape a Net-Zero Future',
-    title: 'We Build for a Carbon-Neutral Tomorrow.',
-    description: 'Skanska is a premier sustainable developer and general contractor. We combine structural timber, low-carbon geopolymer cements, and smart energy systems to engineer resilient structures.',
-  },
-  {
-    image: timberConstructionSlide,
-    tag: 'Mass Timber Architecture',
-    title: 'Engineered Wood Structural Slabs.',
-    description: 'Expanding the boundaries of heavy timber engineering to construct resilient, carbon-negative communities and commercial structures across North America.',
-  },
-  {
-    image: infrastructurePourSlide,
-    tag: 'Low-Carbon Formulations',
-    title: 'Rewriting the Chemical Recipe of Concrete.',
-    description: 'Substituting traditional clinker with Supplementary Cementitious Materials (SCMs) and volcanic pozzolans to cut concrete embodied footprint by up to 60%.',
-  },
-  {
-    image: ecoInfrastructure,
-    tag: 'Smart Logistics & Heavy Machinery',
-    title: 'Sustainable Infrastructure & Fleet.',
-    description: 'Transitioning to 100% electrified heavy machinery and low-impact material supply loops on active developments to maximize emission reductions.',
-  }
-];
-
+import heroVideo from '../assets/Video/hero_video.mp4';
+import giftCityImg from '../assets/images/CITIIS 2.0 Urban Infrastructure Projects.png';
+import airportImg from '../assets/images/Projectimages/Jan De Nul Dredging and marine infrastructure.png';
+import chenabBridgeImg from '../assets/images/Projectimages/Mumbai Trans Harbour Link (Atal Setu) Fincantieri Infrastructure (consultancytechnology support on packages) Engineering support.png';
 
 interface HomeViewProps {
   setCurrentPage: (page: string) => void;
@@ -55,22 +27,52 @@ export default function HomeView({
   const featuredProjects = PROJECTS.filter((p) => p.featured);
   const latestArticles = ARTICLES.slice(0, 2);
 
-  const [currentSlide, setCurrentSlide] = useState(0);
+  // Interactive tab state for India Partnerships section on Home Page
+  const [activeIndiaTabIndex, setActiveIndiaTabIndex] = useState(0);
 
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % HERO_SLIDES.length);
-    }, 6000);
-    return () => clearInterval(timer);
-  }, []);
+  const indiaPartnershipTabs = [
+    {
+      id: 'gift-city',
+      title: 'GIFT City (Gujarat International Finance Tec-City)',
+      subtitle: 'India\'s first operational smart city and international financial services tech hub.',
+      capacityLabel: 'CAPACITY / SCOPE',
+      capacityValue: '$20 Billion FinTech Hub',
+      partnerLabel: 'KEY PARTNER',
+      partnerValue: 'Larsen & Toubro (L&T)',
+      location: 'Gandhinagar, Gujarat, India',
+      subcontractor: 'Clark Construction',
+      image: giftCityImg,
+      icon: Building2
+    },
+    {
+      id: 'navi-mumbai-airport',
+      title: 'Navi Mumbai International Airport',
+      subtitle: 'Multi-terminal greenfield airport featuring dual parallel runways and aviation hub.',
+      capacityLabel: 'CAPACITY / SCOPE',
+      capacityValue: '60M Passengers / Year',
+      partnerLabel: 'KEY PARTNER',
+      partnerValue: 'L&T & Adani Airports',
+      location: 'Navi Mumbai, Maharashtra, India',
+      subcontractor: 'Clark Construction',
+      image: airportImg,
+      icon: Globe
+    },
+    {
+      id: 'chenab-bridge',
+      title: 'Chenab Rail Bridge / USBRL',
+      subtitle: 'World\'s highest railway bridge at 359m elevation, connecting Kashmir with the rail network.',
+      capacityLabel: 'CAPACITY / SCOPE',
+      capacityValue: '359m Height Steel Arch',
+      partnerLabel: 'KEY PARTNER',
+      partnerValue: 'Afcons & Konkan Railway',
+      location: 'Jammu & Kashmir, India',
+      subcontractor: 'Clark Construction',
+      image: chenabBridgeImg,
+      icon: TrainFront
+    }
+  ];
 
-  const handleNextSlide = () => {
-    setCurrentSlide((prev) => (prev + 1) % HERO_SLIDES.length);
-  };
-
-  const handlePrevSlide = () => {
-    setCurrentSlide((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
-  };
+  const activeTab = indiaPartnershipTabs[activeIndiaTabIndex];
 
   const stats = [
     { value: '48%', label: 'Avg Carbon Reduction', icon: Leaf },
@@ -91,111 +93,81 @@ export default function HomeView({
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const navigateToIndiaPartnerships = () => {
+    setCurrentPage('india-partnerships');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
     <div id="home-view" className="bg-slate-50 text-slate-800 selection:bg-emerald-100 selection:text-emerald-900">
-      {/* 1. Hero Section with HD Construction Slideshow */}
-      <section id="home-hero" className="relative min-h-screen flex items-center justify-start overflow-hidden pt-28 pb-20 bg-slate-900">
+      {/* 1. Hero Section with Muted Background Video */}
+      <section id="home-hero" className="relative min-h-screen flex items-center justify-start overflow-hidden pt-28 pb-20 bg-slate-950">
+        {/* Background Video Layer */}
         <div className="absolute inset-0 z-0 bg-slate-950">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={currentSlide}
-              initial={{ opacity: 0, scale: 1.02 }}
-              animate={{ opacity: 0.96, scale: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 1.0 }}
-              className="absolute inset-0"
-            >
-              <img
-                src={HERO_SLIDES[currentSlide].image}
-                alt={HERO_SLIDES[currentSlide].title}
-                referrerPolicy="no-referrer"
-                className="w-full h-full object-cover filter brightness-105 contrast-95"
-              />
-            </motion.div>
-          </AnimatePresence>
-          {/* Multi-directional smooth radial/linear dark overlays for perfect text contrast while keeping background fully visible */}
-          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/10 to-slate-950/40"></div>
-          <div className="absolute inset-0 bg-gradient-to-r from-slate-950/70 via-slate-950/30 to-transparent"></div>
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="w-full h-full object-cover filter brightness-95"
+          >
+            <source src={heroVideo} type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+
+          {/* Subtle smooth overlays for crisp readability while keeping video bright and vibrant */}
+          <div className="absolute inset-0 bg-gradient-to-r from-slate-950/70 via-slate-950/35 to-transparent"></div>
+          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/50 via-transparent to-slate-950/20"></div>
         </div>
 
+        {/* Hero Text Content */}
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-start w-full">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={currentSlide}
-              initial={{ opacity: 0, x: -30 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: 20 }}
-              transition={{ duration: 0.5 }}
-              className="w-full max-w-2xl py-8 space-y-6 text-left select-none"
-            >
-              <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 rounded-full text-xs font-mono font-bold uppercase tracking-wider backdrop-blur-md shadow-sm">
-                <Sparkles className="h-3 w-3 text-emerald-400 animate-pulse" />
-                <span>{HERO_SLIDES[currentSlide].tag}</span>
-              </div>
-              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight font-sans text-white leading-tight drop-shadow-[0_2px_12px_rgba(0,0,0,0.65)]">
-                {HERO_SLIDES[currentSlide].title}
-              </h1>
-              <p className="text-sm sm:text-base lg:text-lg text-slate-100 font-sans leading-relaxed max-w-xl drop-shadow-[0_1px_5px_rgba(0,0,0,0.6)]">
-                {HERO_SLIDES[currentSlide].description}
-              </p>
-              <div className="flex flex-col sm:flex-row items-center gap-4 pt-3">
-                <button
-                  onClick={() => {
-                    setCurrentPage('projects');
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                  }}
-                  className="w-full sm:w-auto px-6 py-3.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl font-bold text-sm tracking-wide shadow-lg shadow-emerald-950/40 transition-all flex items-center justify-center space-x-2 group hover:scale-105"
-                >
-                  <span>Explore Projects</span>
-                  <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
-                </button>
-                <button
-                  onClick={() => {
-                    setCurrentPage('sustainability');
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                  }}
-                  className="w-full sm:w-auto px-6 py-3.5 bg-white/10 hover:bg-white/20 text-white rounded-xl font-bold text-sm tracking-wide border border-white/20 shadow-xs transition-all flex items-center justify-center space-x-2 hover:scale-105"
-                >
-                  <span>Our Carbon Roadmap</span>
-                </button>
-              </div>
-            </motion.div>
-          </AnimatePresence>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            className="w-full max-w-2xl py-8 space-y-6 text-left select-none bg-slate-900/35 backdrop-blur-xs p-6 sm:p-8 rounded-2xl border border-white/10 shadow-2xl"
+          >
+            <div className="inline-flex items-center space-x-2 px-4 py-1.5 bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 rounded-full text-xs font-mono font-bold uppercase tracking-wider backdrop-blur-md shadow-sm">
+              <Sparkles className="h-3.5 w-3.5 text-emerald-400 animate-pulse" />
+              <span>Shape a Net-Zero Future</span>
+            </div>
+
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight font-sans text-white leading-tight drop-shadow-[0_4px_16px_rgba(0,0,0,0.8)]">
+              We Build for a Carbon-Neutral Tomorrow.
+            </h1>
+
+            <p className="text-base sm:text-lg text-slate-100 font-sans leading-relaxed max-w-xl drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
+              Skanska is a premier sustainable developer and general contractor. We combine structural timber, low-carbon geopolymer cements, and smart energy systems to engineer resilient structures.
+            </p>
+
+            <div className="flex flex-col sm:flex-row items-center gap-4 pt-4">
+              <button
+                onClick={() => {
+                  setCurrentPage('projects');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className="w-full sm:w-auto px-7 py-4 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl font-bold text-sm tracking-wide shadow-xl shadow-emerald-950/50 transition-all flex items-center justify-center space-x-2 group hover:scale-105"
+              >
+                <span>Explore Projects</span>
+                <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
+              </button>
+
+              <button
+                onClick={navigateToIndiaPartnerships}
+                className="w-full sm:w-auto px-7 py-4 bg-white/15 hover:bg-white/25 text-white rounded-xl font-bold text-sm tracking-wide border border-white/30 backdrop-blur-md shadow-sm transition-all flex items-center justify-center space-x-2 hover:scale-105"
+              >
+                <Globe className="h-4 w-4 text-emerald-300" />
+                <span>India Partnerships</span>
+              </button>
+            </div>
+          </motion.div>
         </div>
 
-        {/* Slide navigation controls */}
-        <div className="absolute bottom-8 left-4 right-4 sm:left-8 sm:right-8 z-20 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          {/* Progress Indicator Dots */}
-          <div className="flex items-center space-x-2 justify-center sm:justify-start">
-            {HERO_SLIDES.map((_, index) => (
-              <button
-                key={index}
-                onClick={() => setCurrentSlide(index)}
-                className={`h-2 rounded-full transition-all duration-350 ${
-                  currentSlide === index ? 'w-8 bg-emerald-500' : 'w-2 bg-slate-500/60 hover:bg-slate-400'
-                }`}
-                aria-label={`Go to slide ${index + 1}`}
-              />
-            ))}
-          </div>
-
-          {/* Prev / Next controls */}
-          <div className="flex items-center justify-center space-x-3">
-            <button
-              onClick={handlePrevSlide}
-              className="p-3 rounded-full bg-slate-900/60 border border-slate-750 text-white hover:bg-emerald-600 hover:border-emerald-500 transition-all shadow-md"
-              aria-label="Previous Slide"
-            >
-              <ChevronLeft className="h-5 w-5" />
-            </button>
-            <button
-              onClick={handleNextSlide}
-              className="p-3 rounded-full bg-slate-900/60 border border-slate-750 text-white hover:bg-emerald-600 hover:border-emerald-500 transition-all shadow-md"
-              aria-label="Next Slide"
-            >
-              <ChevronRight className="h-5 w-5" />
-            </button>
-          </div>
+        {/* Video status ribbon */}
+        <div className="absolute bottom-6 right-6 z-20 hidden md:flex items-center space-x-2 px-3.5 py-2 bg-slate-900/80 backdrop-blur-md rounded-xl border border-slate-700/60 text-xs font-mono text-slate-200 shadow-lg">
+          <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span className="font-bold tracking-wide">SKANSKA CONSTRUCTION</span>
         </div>
       </section>
 
@@ -233,7 +205,145 @@ export default function HomeView({
         </div>
       </section>
 
-      {/* 3. Sustainable Core Values */}
+      {/* 3. Government & Institutional Partnership in India Section */}
+      <section id="india-partnerships-section" className="py-24 bg-white border-b border-slate-200/80">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+          {/* Section Header */}
+          <div className="space-y-3 max-w-3xl">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-sans text-slate-900 tracking-tight">
+              Government & Institutional Partnership in India
+            </h2>
+            <p className="text-base text-slate-600 font-sans leading-relaxed">
+              Strategic collaborations driving national development and infrastructure modernization across the Republic of India.
+            </p>
+          </div>
+
+          {/* Interactive Split Grid (Tabs Left, Card Image Right) */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            {/* Left Column: Interactive Project Items */}
+            <div className="lg:col-span-6 space-y-4 flex flex-col justify-center">
+              {indiaPartnershipTabs.map((tab, idx) => {
+                const isActive = activeIndiaTabIndex === idx;
+                const IconComponent = tab.icon;
+                return (
+                  <div
+                    key={tab.id}
+                    onClick={() => setActiveIndiaTabIndex(idx)}
+                    className={`p-6 rounded-2xl border transition-all cursor-pointer ${
+                      isActive
+                        ? 'bg-slate-50/90 border-slate-300 shadow-md ring-1 ring-slate-300'
+                        : 'bg-white border-slate-200/60 hover:bg-slate-50/50 hover:border-slate-300'
+                    }`}
+                  >
+                    <div className="flex items-start space-x-4">
+                      {/* Icon */}
+                      <div className={`p-3 rounded-xl shrink-0 ${
+                        isActive ? 'bg-slate-900 text-emerald-400' : 'bg-slate-100 text-slate-500'
+                      }`}>
+                        <IconComponent className="h-6 w-6" />
+                      </div>
+
+                      {/* Content */}
+                      <div className="space-y-2 flex-grow">
+                        <h3 className={`text-xl font-bold font-sans ${
+                          isActive ? 'text-slate-950' : 'text-slate-800'
+                        }`}>
+                          {tab.title}
+                        </h3>
+
+                        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-sans">
+                          {tab.subtitle}
+                        </p>
+
+                        {/* Specs grid when active */}
+                        {isActive && (
+                          <motion.div
+                            initial={{ opacity: 0, height: 0 }}
+                            animate={{ opacity: 1, height: 'auto' }}
+                            transition={{ duration: 0.3 }}
+                            className="pt-3 border-t border-slate-200/80 grid grid-cols-2 gap-4 text-xs"
+                          >
+                            <div>
+                              <span className="block text-[10px] font-mono text-slate-400 font-bold uppercase tracking-wider">
+                                {tab.capacityLabel}
+                              </span>
+                              <span className="block font-bold text-slate-900 font-sans mt-0.5">
+                                {tab.capacityValue}
+                              </span>
+                            </div>
+                            <div>
+                              <span className="block text-[10px] font-mono text-slate-400 font-bold uppercase tracking-wider">
+                                {tab.partnerLabel}
+                              </span>
+                              <span className="block font-bold text-slate-900 font-sans mt-0.5">
+                                {tab.partnerValue}
+                              </span>
+                            </div>
+                          </motion.div>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Right Column: Featured Image Display Box */}
+            <div className="lg:col-span-6 relative min-h-[380px] lg:min-h-[460px] rounded-3xl overflow-hidden shadow-xl border border-slate-200/80 bg-slate-900 flex flex-col justify-end">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeTab.id}
+                  initial={{ opacity: 0, scale: 1.03 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.5 }}
+                  className="absolute inset-0"
+                >
+                  <img
+                    src={activeTab.image}
+                    alt={activeTab.title}
+                    className="w-full h-full object-cover filter brightness-95 contrast-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent"></div>
+                </motion.div>
+              </AnimatePresence>
+
+              {/* Bottom Translucent Info Ribbon Overlay matching requested UI */}
+              <div className="relative z-10 p-6 m-4 sm:m-6 bg-white/90 backdrop-blur-md rounded-2xl border border-white/40 shadow-lg text-slate-900 grid grid-cols-2 gap-4">
+                <div>
+                  <span className="block text-[10px] font-mono text-slate-500 font-bold uppercase tracking-widest">
+                    LOCATION
+                  </span>
+                  <span className="block text-xs sm:text-sm font-extrabold font-sans text-slate-900 mt-0.5">
+                    {activeTab.location}
+                  </span>
+                </div>
+                <div>
+                  <span className="block text-[10px] font-mono text-slate-500 font-bold uppercase tracking-widest">
+                    SUB CONTRACTOR
+                  </span>
+                  <span className="block text-xs sm:text-sm font-extrabold font-sans text-slate-900 mt-0.5">
+                    {activeTab.subcontractor}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* READ MORE -> Link Button */}
+          <div className="pt-2">
+            <button
+              onClick={navigateToIndiaPartnerships}
+              className="inline-flex items-center space-x-2 text-slate-950 hover:text-emerald-700 font-bold text-sm font-sans uppercase tracking-wider group transition-all"
+            >
+              <span>READ MORE</span>
+              <ArrowRight className="h-4 w-4 group-hover:translate-x-1.5 transition-transform" />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Sustainable Core Values */}
       <section id="home-core-values" className="py-24 bg-slate-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
@@ -282,7 +392,7 @@ export default function HomeView({
         </div>
       </section>
 
-      {/* 4. Featured Projects Showcase */}
+      {/* 5. Featured Projects Showcase */}
       <section id="home-featured-projects" className="py-24 bg-white border-t border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row items-end justify-between mb-16 gap-6">
@@ -291,7 +401,7 @@ export default function HomeView({
                 Featured Work
               </h2>
               <p className="text-3xl sm:text-4xl font-extrabold font-sans tracking-tight text-slate-900">
-                Pioneering Projects Across the US
+                Pioneering Projects Across the US & Asia
               </p>
             </div>
             <button
@@ -363,7 +473,7 @@ export default function HomeView({
         </div>
       </section>
 
-      {/* 5. Interactive Carbon Action Teaser */}
+      {/* 6. Interactive Carbon Action Teaser */}
       <section id="home-action-teaser" className="py-24 bg-gradient-to-br from-emerald-50/50 via-slate-50 to-white border-t border-slate-200 relative overflow-hidden">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-emerald-500/5 rounded-full blur-3xl pointer-events-none"></div>
         <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-8">
@@ -389,7 +499,7 @@ export default function HomeView({
         </div>
       </section>
 
-      {/* 6. Latest Insights */}
+      {/* 7. Latest Insights */}
       <section id="home-insights" className="py-24 bg-slate-50 border-t border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row items-end justify-between mb-16 gap-6">
