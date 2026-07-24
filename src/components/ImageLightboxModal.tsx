@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { X, Maximize2, ZoomIn, ZoomOut, MapPin, Building2, Globe, ShieldCheck, Sparkles } from 'lucide-react';
+import { X, Maximize2, ZoomIn, ZoomOut, Sparkles, Move } from 'lucide-react';
 
 interface ImageLightboxModalProps {
   isOpen: boolean;
@@ -28,8 +28,13 @@ export default function ImageLightboxModal({
   description
 }: ImageLightboxModalProps) {
   const [zoomLevel, setZoomLevel] = useState<number>(1);
+  const [pan, setPan] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
+  const [isDragging, setIsDragging] = useState<boolean>(false);
 
-  // Close on ESC key press
+  const dragStartRef = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
+  const hasDraggedRef = useRef<boolean>(false);
+
+  // Reset state on open
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -38,8 +43,9 @@ export default function ImageLightboxModal({
     };
     if (isOpen) {
       window.addEventListener('keydown', handleKeyDown);
-      // Reset zoom on open
       setZoomLevel(1);
+      setPan({ x: 0, y: 0 });
+      setIsDragging(false);
     }
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, onClose]);
@@ -48,17 +54,102 @@ export default function ImageLightboxModal({
 
   const handleZoomIn = (e: React.MouseEvent) => {
     e.stopPropagation();
-    setZoomLevel((prev) => Math.min(prev + 0.5, 3));
+    setZoomLevel((prev) => Math.min(prev + 0.5, 3.5));
   };
 
   const handleZoomOut = (e: React.MouseEvent) => {
     e.stopPropagation();
-    setZoomLevel((prev) => Math.max(prev - 0.5, 1));
+    setZoomLevel((prev) => {
+      const next = Math.max(prev - 0.5, 1);
+      if (next === 1) setPan({ x: 0, y: 0 });
+      return next;
+    });
   };
 
   const toggleZoom = (e: React.MouseEvent) => {
     e.stopPropagation();
-    setZoomLevel((prev) => (prev > 1 ? 1 : 1.75));
+    if (hasDraggedRef.current) return;
+
+    if (zoomLevel > 1) {
+      setZoomLevel(1);
+      setPan({ x: 0, y: 0 });
+    } else {
+      setZoomLevel(2);
+    }
+  };
+
+  const resetZoomAndPan = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setZoomLevel(1);
+    setPan({ x: 0, y: 0 });
+  };
+
+  // Mouse wheel zoom
+  const handleWheel = (e: React.WheelEvent) => {
+    e.stopPropagation();
+    if (e.deltaY < 0) {
+      setZoomLevel((prev) => Math.min(prev + 0.25, 3.5));
+    } else {
+      setZoomLevel((prev) => {
+        const next = Math.max(prev - 0.25, 1);
+        if (next === 1) setPan({ x: 0, y: 0 });
+        return next;
+      });
+    }
+  };
+
+  // Mouse Drag Handlers
+  const handleMouseDown = (e: React.MouseEvent) => {
+    hasDraggedRef.current = false;
+    if (zoomLevel <= 1) return;
+    e.preventDefault();
+    setIsDragging(true);
+    dragStartRef.current = {
+      x: e.clientX - pan.x,
+      y: e.clientY - pan.y
+    };
+  };
+
+  const handleMouseMove = (e: React.MouseEvent) => {
+    if (!isDragging || zoomLevel <= 1) return;
+    e.preventDefault();
+    const currentX = e.clientX - dragStartRef.current.x;
+    const currentY = e.clientY - dragStartRef.current.y;
+    
+    if (Math.hypot(currentX - pan.x, currentY - pan.y) > 4) {
+      hasDraggedRef.current = true;
+    }
+    setPan({ x: currentX, y: currentY });
+  };
+
+  const handleMouseUp = () => {
+    setIsDragging(false);
+  };
+
+  // Touch Drag Handlers for Mobile
+  const handleTouchStart = (e: React.TouchEvent) => {
+    hasDraggedRef.current = false;
+    if (zoomLevel <= 1 || e.touches.length !== 1) return;
+    setIsDragging(true);
+    dragStartRef.current = {
+      x: e.touches[0].clientX - pan.x,
+      y: e.touches[0].clientY - pan.y
+    };
+  };
+
+  const handleTouchMove = (e: React.TouchEvent) => {
+    if (!isDragging || zoomLevel <= 1 || e.touches.length !== 1) return;
+    const currentX = e.touches[0].clientX - dragStartRef.current.x;
+    const currentY = e.touches[0].clientY - dragStartRef.current.y;
+    
+    if (Math.hypot(currentX - pan.x, currentY - pan.y) > 4) {
+      hasDraggedRef.current = true;
+    }
+    setPan({ x: currentX, y: currentY });
+  };
+
+  const handleTouchEnd = () => {
+    setIsDragging(false);
   };
 
   return (
@@ -107,30 +198,31 @@ export default function ImageLightboxModal({
                     onClick={handleZoomOut}
                     disabled={zoomLevel <= 1}
                     title="Zoom Out"
-                    className="p-1.5 text-slate-300 hover:text-white disabled:opacity-40 hover:bg-slate-700 rounded-lg transition-colors"
+                    className="p-1.5 text-slate-300 hover:text-white disabled:opacity-40 hover:bg-slate-700 rounded-lg transition-colors cursor-pointer"
                   >
                     <ZoomOut className="h-4 w-4" />
                   </button>
-                  <span className="text-xs font-mono text-emerald-400 font-bold px-2">
+                  <span className="text-xs font-mono text-emerald-400 font-bold px-2 min-w-[45px] text-center">
                     {Math.round(zoomLevel * 100)}%
                   </span>
                   <button
                     onClick={handleZoomIn}
-                    disabled={zoomLevel >= 3}
+                    disabled={zoomLevel >= 3.5}
                     title="Zoom In"
-                    className="p-1.5 text-slate-300 hover:text-white disabled:opacity-40 hover:bg-slate-700 rounded-lg transition-colors"
+                    className="p-1.5 text-slate-300 hover:text-white disabled:opacity-40 hover:bg-slate-700 rounded-lg transition-colors cursor-pointer"
                   >
                     <ZoomIn className="h-4 w-4" />
                   </button>
                 </div>
 
-                {/* Reset Zoom Button */}
+                {/* Reset Zoom / Fit View Button */}
                 <button
-                  onClick={toggleZoom}
-                  className="px-3 py-1.5 bg-slate-800 hover:bg-slate-750 text-slate-200 text-xs font-mono font-bold rounded-xl border border-slate-700/80 transition-colors hidden sm:flex items-center space-x-1.5"
+                  onClick={resetZoomAndPan}
+                  disabled={zoomLevel === 1 && pan.x === 0 && pan.y === 0}
+                  className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 disabled:opacity-50 text-slate-200 text-xs font-mono font-bold rounded-xl border border-slate-700/80 transition-colors hidden sm:flex items-center space-x-1.5 cursor-pointer"
                 >
                   <Maximize2 className="h-3.5 w-3.5 text-emerald-400" />
-                  <span>{zoomLevel > 1 ? 'Fit View' : 'Zoom 175%'}</span>
+                  <span>Fit View</span>
                 </button>
 
                 {/* Close Button */}
@@ -145,28 +237,47 @@ export default function ImageLightboxModal({
             </div>
 
             {/* Image Viewer Area */}
-            <div className="relative flex-grow flex items-center justify-center bg-slate-950 overflow-auto p-4 min-h-[300px] sm:min-h-[450px]">
-              <div className="w-full h-full flex items-center justify-center overflow-auto max-h-[68vh]">
-                <div
-                  className="transition-transform duration-200 ease-out flex items-center justify-center cursor-zoom-in"
-                  style={{
-                    transform: `scale(${zoomLevel})`,
-                    transformOrigin: 'center center'
-                  }}
-                  onClick={toggleZoom}
-                >
-                  <img
-                    src={imageSrc}
-                    alt={title}
-                    className="max-h-[65vh] w-auto max-w-full object-contain rounded-lg shadow-2xl border border-slate-800"
-                  />
-                </div>
+            <div
+              className={`relative flex-grow flex items-center justify-center bg-slate-950 overflow-hidden p-4 min-h-[300px] sm:min-h-[450px] max-h-[68vh] ${
+                zoomLevel > 1
+                  ? isDragging
+                    ? 'cursor-grabbing'
+                    : 'cursor-grab'
+                  : 'cursor-zoom-in'
+              }`}
+              onWheel={handleWheel}
+              onMouseDown={handleMouseDown}
+              onMouseMove={handleMouseMove}
+              onMouseUp={handleMouseUp}
+              onMouseLeave={handleMouseUp}
+              onTouchStart={handleTouchStart}
+              onTouchMove={handleTouchMove}
+              onTouchEnd={handleTouchEnd}
+            >
+              <div
+                className="transition-transform duration-75 ease-out flex items-center justify-center pointer-events-auto"
+                style={{
+                  transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoomLevel})`,
+                  transformOrigin: 'center center'
+                }}
+                onClick={toggleZoom}
+              >
+                <img
+                  src={imageSrc}
+                  alt={title}
+                  draggable={false}
+                  className="max-h-[65vh] w-auto max-w-full object-contain rounded-lg shadow-2xl border border-slate-800 select-none pointer-events-none"
+                />
               </div>
 
               {/* Quick Instruction Banner */}
-              <div className="absolute top-4 right-4 z-10 px-3 py-1.5 bg-slate-900/80 backdrop-blur-md rounded-full border border-slate-700/60 text-[11px] font-mono text-slate-300 shadow-md hidden sm:flex items-center space-x-2 pointer-events-none">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span>Click image to toggle zoom</span>
+              <div className="absolute top-4 right-4 z-10 px-3 py-1.5 bg-slate-900/85 backdrop-blur-md rounded-full border border-slate-700/60 text-[11px] font-mono text-slate-300 shadow-md hidden sm:flex items-center space-x-2 pointer-events-none">
+                <Move className="h-3.5 w-3.5 text-emerald-400 animate-pulse" />
+                <span>
+                  {zoomLevel > 1
+                    ? 'Click & drag to pan • Scroll to zoom • Click to fit'
+                    : 'Click to zoom in • Scroll mouse wheel'}
+                </span>
               </div>
             </div>
 
@@ -230,3 +341,4 @@ export default function ImageLightboxModal({
     </AnimatePresence>
   );
 }
+
