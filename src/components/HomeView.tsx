@@ -5,8 +5,9 @@
 
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Leaf, ArrowRight, ShieldCheck, Cpu, Building2, RefreshCw, Sparkles, ChevronRight, Zap, Globe, MapPin, Radio, TrainFront } from 'lucide-react';
+import { Leaf, ArrowRight, ShieldCheck, Cpu, Building2, RefreshCw, Sparkles, ChevronRight, Zap, Globe, MapPin, Radio, TrainFront, Maximize2, ZoomIn } from 'lucide-react';
 import { PROJECTS, ARTICLES } from '../data';
+import ImageLightboxModal from './ImageLightboxModal';
 
 import heroVideo from '../assets/Video/hero_video.mp4';
 import giftCityImg from '../assets/images/CITIIS 2.0 Urban Infrastructure Projects.png';
@@ -29,6 +30,7 @@ export default function HomeView({
 
   // Interactive tab state for India Partnerships section on Home Page
   const [activeIndiaTabIndex, setActiveIndiaTabIndex] = useState(0);
+  const [isLightboxOpen, setIsLightboxOpen] = useState(false);
 
   const indiaPartnershipTabs = [
     {
@@ -289,7 +291,10 @@ export default function HomeView({
             </div>
 
             {/* Right Column: Featured Image Display Box */}
-            <div className="lg:col-span-6 relative min-h-[380px] lg:min-h-[460px] rounded-3xl overflow-hidden shadow-xl border border-slate-200/80 bg-slate-900 flex flex-col justify-end">
+            <div
+              onClick={() => setIsLightboxOpen(true)}
+              className="lg:col-span-6 relative min-h-[380px] lg:min-h-[460px] rounded-3xl overflow-hidden shadow-xl border border-slate-200/80 bg-slate-900 flex flex-col justify-end group cursor-pointer hover:border-emerald-500/60 hover:shadow-2xl transition-all duration-300"
+            >
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeTab.id}
@@ -302,11 +307,34 @@ export default function HomeView({
                   <img
                     src={activeTab.image}
                     alt={activeTab.title}
-                    className="w-full h-full object-cover filter brightness-95 contrast-105"
+                    className="w-full h-full object-cover filter brightness-95 contrast-105 group-hover:scale-105 transition-transform duration-700"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent"></div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/25 to-slate-950/10"></div>
                 </motion.div>
               </AnimatePresence>
+
+              {/* Click to Expand Floating Badge (Top Right) */}
+              <div className="absolute top-4 right-4 z-20 flex items-center space-x-2">
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setIsLightboxOpen(true);
+                  }}
+                  className="px-3 py-1.5 bg-slate-900/85 hover:bg-emerald-600 text-white rounded-xl backdrop-blur-md border border-white/20 text-xs font-mono font-bold transition-all shadow-lg flex items-center space-x-2 group-hover:scale-105 cursor-pointer"
+                >
+                  <Maximize2 className="h-3.5 w-3.5 text-emerald-400 group-hover:text-white" />
+                  <span>Expand Image</span>
+                </button>
+              </div>
+
+              {/* Center Hover Cue Overlay */}
+              <div className="absolute inset-0 bg-slate-950/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none z-10">
+                <div className="px-4 py-2 bg-slate-900/90 text-white rounded-full border border-emerald-400/40 text-xs font-mono font-bold backdrop-blur-md shadow-2xl flex items-center space-x-2 translate-y-2 group-hover:translate-y-0 transition-transform">
+                  <ZoomIn className="h-4 w-4 text-emerald-400" />
+                  <span>Click to view full image & details</span>
+                </div>
+              </div>
 
               {/* Bottom Translucent Info Ribbon Overlay matching requested UI */}
               <div className="relative z-10 p-6 m-4 sm:m-6 bg-white/90 backdrop-blur-md rounded-2xl border border-white/40 shadow-lg text-slate-900 grid grid-cols-2 gap-4">
@@ -329,6 +357,20 @@ export default function HomeView({
               </div>
             </div>
           </div>
+
+          {/* Full-Screen Image Lightbox Modal */}
+          <ImageLightboxModal
+            isOpen={isLightboxOpen}
+            onClose={() => setIsLightboxOpen(false)}
+            imageSrc={activeTab.image}
+            title={activeTab.title}
+            subtitle={activeTab.subtitle}
+            location={activeTab.location}
+            capacity={activeTab.capacityValue}
+            partner={activeTab.partnerValue}
+            subcontractor={activeTab.subcontractor}
+            description={activeTab.subtitle}
+          />
 
           {/* READ MORE -> Link Button */}
           <div className="pt-2">
