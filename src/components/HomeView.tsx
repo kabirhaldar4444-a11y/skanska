@@ -165,12 +165,6 @@ export default function HomeView({
             </div>
           </motion.div>
         </div>
-
-        {/* Video status ribbon */}
-        <div className="absolute bottom-6 right-6 z-20 hidden md:flex items-center space-x-2 px-3.5 py-2 bg-slate-900/80 backdrop-blur-md rounded-xl border border-slate-700/60 text-xs font-mono text-slate-200 shadow-lg">
-          <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span className="font-bold tracking-wide">SKANSKA CONSTRUCTION</span>
-        </div>
       </section>
 
       {/* 2. Key Statistics Ribbon */}

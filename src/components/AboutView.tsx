@@ -100,22 +100,31 @@ export default function AboutView() {
               <div
                 key={member.id}
                 id={`leader-card-${member.id}`}
-                className="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-xs group hover:border-emerald-600/30 transition-all duration-300"
+                className="bg-white rounded-2xl border border-slate-200/80 p-8 shadow-xs group hover:border-emerald-600/40 hover:shadow-md transition-all duration-300 flex flex-col justify-between space-y-5 relative overflow-hidden"
               >
-                <div className="aspect-square relative overflow-hidden bg-slate-100">
-                  <img
-                    src={member.image}
-                    alt={member.name}
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                </div>
-                <div className="p-6 space-y-3">
-                  <div>
-                    <span className="block text-lg font-bold text-slate-900 font-sans">{member.name}</span>
-                    <span className="block text-xs text-emerald-700 font-mono font-bold tracking-wide">{member.role}</span>
+                <div className="space-y-4">
+                  {/* Top Header / Icon Badge */}
+                  <div className="flex items-center justify-between">
+                    <div className="p-3 bg-emerald-50 text-emerald-700 rounded-xl border border-emerald-100 group-hover:scale-105 transition-transform">
+                      <Users className="h-5 w-5" />
+                    </div>
+                    <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-emerald-700 bg-emerald-50/80 px-2.5 py-1 rounded-full border border-emerald-100">
+                      Executive Board
+                    </span>
                   </div>
-                  <p className="text-xs text-slate-650 leading-relaxed font-sans font-light">
+
+                  <div className="space-y-1 pt-1">
+                    <h4 className="text-xl font-extrabold text-slate-900 font-sans group-hover:text-emerald-700 transition-colors">
+                      {member.name}
+                    </h4>
+                    <span className="block text-xs font-mono font-bold text-emerald-600 tracking-wide">
+                      {member.role}
+                    </span>
+                  </div>
+
+                  <div className="h-[1px] bg-slate-100 w-full my-2"></div>
+
+                  <p className="text-xs text-slate-650 leading-relaxed font-sans font-normal">
                     {member.bio}
                   </p>
                 </div>
