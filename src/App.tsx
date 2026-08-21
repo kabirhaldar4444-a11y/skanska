@@ -19,6 +19,16 @@ export default function App() {
   const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
   const [selectedArticleId, setSelectedArticleId] = useState<string | null>(null);
 
+  React.useEffect(() => {
+    if (window.location.hash) {
+      window.history.pushState(
+        "",
+        document.title,
+        window.location.pathname + window.location.search
+      );
+    }
+  }, [currentPage]);
+
   // Simple Page Router Switch
   const renderPageContent = () => {
     switch (currentPage) {

@@ -10,6 +10,7 @@ import greenEngineer from './assets/images/green_engineer_1783406218990.jpg';
 import fukutokuToyosu from './assets/images/fukutoku_toyosu.png';
 import azabudaiHills from './assets/images/azabudai_hills.png';
 import takanawaGateway from './assets/images/takanawa_gateway.png';
+import whyMassTimberImg from './assets/images/Why Mass Timber is the Future of Sustainable Skylines.jpg';
 
 import atkinsHighway from './assets/images/Projectimages/AtkinsRéalis (formerly Atkins) Highway design and consultancy.png';
 import chennaiAlstom from './assets/images/Projectimages/Chennai Metro Phase II Alstom Metro trains.png';
@@ -1953,7 +1954,7 @@ Because timber columns and slabs are pre-drilled and cut to millimeter precision
 - Truck traffic to and from the site.
 
 As urban centers continue to expand, Skanska is committed to expanding the limits of heavy timber engineering to construct resilient, carbon-negative communities.`,
-    image: azabudaiHills,
+    image: whyMassTimberImg,
     author: {
       name: 'Elena Rostova',
       role: 'Director of Materials Engineering'
