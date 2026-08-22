@@ -3,14 +3,143 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'motion/react';
 import { Users, MapPin, Mail, Phone, ShieldCheck, Heart, FileText, Compass, Award } from 'lucide-react';
 import { TEAM, OFFICES } from '../data';
+import L from 'leaflet';
+import 'leaflet/dist/leaflet.css';
 
 export default function AboutView() {
   const [selectedOfficeId, setSelectedOfficeId] = useState(OFFICES[0].id);
   const activeOffice = OFFICES.find((o) => o.id === selectedOfficeId) || OFFICES[0];
+
+  const mapRef = useRef<HTMLDivElement | null>(null);
+  const mapInstanceRef = useRef<L.Map | null>(null);
+  const markersRef = useRef<{ [key: string]: L.Marker }>({});
+
+  useEffect(() => {
+    if (!mapRef.current) return;
+
+    // Initialize map with a default bounding view covering Seattle to San Jose
+    const map = L.map(mapRef.current, {
+      zoomControl: true,
+      attributionControl: false,
+      scrollWheelZoom: false,
+      touchZoom: true,
+      doubleClickZoom: true,
+      boxZoom: true,
+      keyboard: true,
+    }).setView([42.5, -121.0], 5.2);
+
+    // Add CartoDB Positron tile layer (beautiful light theme)
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+      maxZoom: 19,
+    }).addTo(map);
+
+    mapInstanceRef.current = map;
+
+    // Add markers for all offices
+    OFFICES.forEach((office) => {
+      const shortName = office.id === 'seattle' ? 'Seattle' : office.id === 'portland' ? 'Portland' : 'San Jose';
+      const colorClass = office.id === 'seattle' 
+        ? 'bg-emerald-600' 
+        : office.id === 'portland' 
+        ? 'bg-teal-600' 
+        : 'bg-sky-600';
+      
+      const pingColorClass = office.id === 'seattle' 
+        ? 'bg-emerald-500' 
+        : office.id === 'portland' 
+        ? 'bg-teal-500' 
+        : 'bg-sky-500';
+
+      const customIcon = L.divIcon({
+        className: 'custom-map-marker',
+        html: `
+          <div class="relative flex flex-col items-center">
+            <span class="absolute -top-6 whitespace-nowrap bg-white text-slate-800 border border-slate-200 px-2 py-0.5 rounded text-[9px] font-mono shadow-xs font-bold transition-all duration-300">
+              ${shortName}
+            </span>
+            <span class="h-3 w-3 rounded-full animate-ping absolute ${pingColorClass}"></span>
+            <span class="h-3.5 w-3.5 rounded-full border-2 border-white relative ${colorClass}"></span>
+          </div>
+        `,
+        iconSize: [14, 14],
+        iconAnchor: [7, 7]
+      });
+
+      const marker = L.marker([office.coordinates.lat, office.coordinates.lng], { icon: customIcon })
+        .addTo(map)
+        .on('click', () => {
+          setSelectedOfficeId(office.id);
+        });
+
+      markersRef.current[office.id] = marker;
+    });
+
+    // Cleanup on unmount
+    return () => {
+      if (mapInstanceRef.current) {
+        mapInstanceRef.current.remove();
+        mapInstanceRef.current = null;
+      }
+      markersRef.current = {};
+    };
+  }, []);
+
+  // Update map pan/zoom and marker state when selectedOfficeId changes
+  useEffect(() => {
+    const map = mapInstanceRef.current;
+    if (!map) return;
+
+    const office = OFFICES.find(o => o.id === selectedOfficeId);
+    if (office) {
+      // Zoom and center on the selected office coordinates
+      map.flyTo([office.coordinates.lat, office.coordinates.lng], 7, {
+        duration: 1.5,
+      });
+
+      // Update marker icons styling
+      OFFICES.forEach((o) => {
+        const marker = markersRef.current[o.id];
+        if (marker) {
+          const isSelected = o.id === selectedOfficeId;
+          const shortName = o.id === 'seattle' ? 'Seattle' : o.id === 'portland' ? 'Portland' : 'San Jose';
+          const colorClass = o.id === 'seattle' 
+            ? 'bg-emerald-600' 
+            : o.id === 'portland' 
+            ? 'bg-teal-600' 
+            : 'bg-sky-600';
+          
+          const pingColorClass = o.id === 'seattle' 
+            ? 'bg-emerald-500' 
+            : o.id === 'portland' 
+            ? 'bg-teal-500' 
+            : 'bg-sky-500';
+
+          const scaleClass = isSelected ? 'scale-125 z-10 font-semibold' : 'scale-100 opacity-60';
+
+          const customIcon = L.divIcon({
+            className: 'custom-map-marker',
+            html: `
+              <div class="relative flex flex-col items-center transition-all duration-300 ${scaleClass}">
+                <span class="absolute -top-6 whitespace-nowrap bg-white text-slate-800 border border-slate-200 px-2 py-0.5 rounded text-[9px] font-mono shadow-xs font-bold">
+                  ${shortName}
+                </span>
+                <span class="h-3 w-3 rounded-full animate-ping absolute ${pingColorClass}"></span>
+                <span class="h-3.5 w-3.5 rounded-full border-2 border-white relative ${colorClass}"></span>
+              </div>
+            `,
+            iconSize: [14, 14],
+            iconAnchor: [7, 7]
+          });
+
+          marker.setIcon(customIcon);
+        }
+      });
+    }
+  }, [selectedOfficeId]);
 
   const timeline = [
     {
@@ -234,74 +363,18 @@ export default function AboutView() {
 
             </div>
 
-            {/* Vector Map Simulator (RHS - 7 Cols) */}
-            <div className="lg:col-span-7 bg-slate-50 min-h-[300px] relative flex items-center justify-center p-8">
-              {/* Grid Background */}
-              <div className="absolute inset-0 bg-[linear-gradient(to_right,#cbd5e1_1px,transparent_1px),linear-gradient(to_bottom,#cbd5e1_1px,transparent_1px)] bg-[size:24px_24px] opacity-25"></div>
-              
-              {/* Vector Contour Lines Simulation */}
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90%] h-[80%] border-2 border-emerald-500/5 rounded-full blur flex items-center justify-center">
-                <div className="w-[70%] h-[70%] border border-teal-500/5 rounded-full blur"></div>
+            {/* Interactive Leaflet Map (RHS - 7 Cols) */}
+            <div className="lg:col-span-7 min-h-[450px] relative overflow-hidden bg-slate-100 flex flex-col justify-end">
+              {/* Map Container */}
+              <div ref={mapRef} className="absolute inset-0 w-full h-full" style={{ zIndex: 1 }} />
+
+              {/* Coordinates Readout */}
+              <div id="office-coords-box" className="absolute bottom-4 right-4 bg-white/95 border border-slate-200 px-3 py-2 rounded-xl text-[10px] font-mono text-slate-500 space-y-0.5 shadow-sm" style={{ zIndex: 10 }}>
+                <div>SECTOR: TRANSIT_GRID_PACIFIC</div>
+                <div>LAT: <span className="text-emerald-700 font-bold">{activeOffice.coordinates.lat.toFixed(4)} N</span></div>
+                <div>LNG: <span className="text-emerald-700 font-bold">{activeOffice.coordinates.lng.toFixed(4)} W</span></div>
+                <div className="text-[9px] text-teal-600 uppercase tracking-widest font-bold mt-1">✓ SECURE COMM-LINK ACTIVE</div>
               </div>
-
-              {/* Map Layout */}
-              <div className="relative w-full h-full min-h-[250px] flex items-center justify-center">
-                
-                {/* Pacific NW Map Outlines (Text representation) */}
-                <div className="text-[10px] font-mono text-slate-400 select-none pointer-events-none absolute left-8 top-8">
-                  [ PACIFIC COAST SECTOR - 47.6062 N ]
-                </div>
-                
-                {/* Simulated Pins */}
-                {/* Seattle Pin */}
-                <div
-                  className={`absolute left-[20%] top-[25%] transition-all duration-300 ${
-                    selectedOfficeId === 'seattle' ? 'scale-125 z-10' : 'scale-100 opacity-70'
-                  }`}
-                >
-                  <div className="relative flex flex-col items-center">
-                    <span className="absolute -top-6 bg-white text-slate-800 border border-slate-200 px-2 py-0.5 rounded text-[9px] font-mono shadow-xs font-bold">Seattle</span>
-                    <span className="h-3 w-3 bg-emerald-500 rounded-full animate-ping absolute"></span>
-                    <span className="h-3.5 w-3.5 bg-emerald-600 rounded-full border-2 border-white relative"></span>
-                  </div>
-                </div>
-
-                {/* Portland Pin */}
-                <div
-                  className={`absolute left-[30%] top-[45%] transition-all duration-300 ${
-                    selectedOfficeId === 'portland' ? 'scale-125 z-10' : 'scale-100 opacity-70'
-                  }`}
-                >
-                  <div className="relative flex flex-col items-center">
-                    <span className="absolute -top-6 bg-white text-slate-800 border border-slate-200 px-2 py-0.5 rounded text-[9px] font-mono shadow-xs font-bold">Portland</span>
-                    <span className="h-3 w-3 bg-teal-500 rounded-full animate-ping absolute"></span>
-                    <span className="h-3.5 w-3.5 bg-teal-600 rounded-full border-2 border-white relative"></span>
-                  </div>
-                </div>
-
-                {/* San Jose Pin */}
-                <div
-                  className={`absolute left-[55%] top-[70%] transition-all duration-300 ${
-                    selectedOfficeId === 'san-jose' ? 'scale-125 z-10' : 'scale-100 opacity-70'
-                  }`}
-                >
-                  <div className="relative flex flex-col items-center">
-                    <span className="absolute -top-6 bg-white text-slate-800 border border-slate-200 px-2 py-0.5 rounded text-[9px] font-mono shadow-xs font-bold">San Jose</span>
-                    <span className="h-3 w-3 bg-sky-500 rounded-full animate-ping absolute"></span>
-                    <span className="h-3.5 w-3.5 bg-sky-600 rounded-full border-2 border-white relative"></span>
-                  </div>
-                </div>
-
-                {/* Coordinates Readout */}
-                <div id="office-coords-box" className="absolute bottom-4 right-4 bg-white/95 border border-slate-200 px-3 py-2 rounded-xl text-[10px] font-mono text-slate-500 space-y-0.5 shadow-sm">
-                  <div>SECTOR: TRANSIT_GRID_PACIFIC</div>
-                  <div>LAT: <span className="text-emerald-700 font-bold">{activeOffice.coordinates.lat.toFixed(4)} N</span></div>
-                  <div>LNG: <span className="text-emerald-700 font-bold">{activeOffice.coordinates.lng.toFixed(4)} W</span></div>
-                  <div className="text-[9px] text-teal-600 uppercase tracking-widest font-bold mt-1">✓ SECURE COMM-LINK ACTIVE</div>
-                </div>
-
-              </div>
-
             </div>
 
           </div>
