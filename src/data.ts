@@ -4,6 +4,7 @@
  */
 
 import { Project, SustainabilityPillar, Job, Article, TeamMember, Office } from './types';
+import { GLOBAL_PROJECTS } from './globalProjectsData';
 
 import greenEngineer from './assets/images/green_engineer_1783406218990.jpg';
 
@@ -1803,7 +1804,8 @@ export const PROJECTS: Project[] = [
       { category: 'Carbon Neutrality', details: '100% carbon-neutral energy supply (geothermal + eco-electricity)' }
     ],
     projectOutcome: 'Delivered a revolutionary carbon-neutral university hospital prioritizing patient recovery and medical research excellence.'
-  }
+  },
+  ...GLOBAL_PROJECTS
 ];
 
 export const SUSTAINABILITY_PILLARS: SustainabilityPillar[] = [
